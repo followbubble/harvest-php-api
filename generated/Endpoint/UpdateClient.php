@@ -32,13 +32,13 @@ class UpdateClient extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndpoint imp
 
     public function getUri(): string
     {
-        return str_replace(['{clientId}'], [$this->clientId], '/clients/{clientId}');
+        return str_replace(['{clientId}'], [rawurlencode($this->clientId)], '/clients/{clientId}');
     }
 
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
     {
         if ($this->body instanceof \JoliCode\Harvest\Api\Model\ClientsClientIdPatchBody) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+            return [['Content-Type' => ['application/json']], \JoliCode\Harvest\Api\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
 
         return [[], null];
@@ -61,10 +61,10 @@ class UpdateClient extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndpoint imp
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if ((null === $contentType) === false && (200 === $status && false !== mb_strpos(strtolower($contentType), 'application/json'))) {
+        if ((null === $contentType) === false && (200 === $status && false !== stripos(strtolower($contentType), 'application/json'))) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Client', 'json');
         }
-        if (false !== mb_strpos(strtolower($contentType), 'application/json')) {
+        if (false !== stripos(strtolower($contentType), 'application/json')) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Error', 'json');
         }
     }

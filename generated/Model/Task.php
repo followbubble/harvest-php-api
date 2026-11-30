@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class Task extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class Task implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -221,5 +225,10 @@ class Task extends \ArrayObject
         $this->updatedAt = $updatedAt;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'name' => ['name', 'getName', 'setName'], 'billableByDefault' => ['billable_by_default', 'getBillableByDefault', 'setBillableByDefault'], 'defaultHourlyRate' => ['default_hourly_rate', 'getDefaultHourlyRate', 'setDefaultHourlyRate'], 'isDefault' => ['is_default', 'getIsDefault', 'setIsDefault'], 'isActive' => ['is_active', 'getIsActive', 'setIsActive'], 'createdAt' => ['created_at', 'getCreatedAt', 'setCreatedAt'], 'updatedAt' => ['updated_at', 'getUpdatedAt', 'setUpdatedAt']];
     }
 }

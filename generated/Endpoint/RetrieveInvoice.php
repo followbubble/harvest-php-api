@@ -31,7 +31,7 @@ class RetrieveInvoice extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndpoint 
 
     public function getUri(): string
     {
-        return str_replace(['{invoiceId}'], [$this->invoiceId], '/invoices/{invoiceId}');
+        return str_replace(['{invoiceId}'], [rawurlencode($this->invoiceId)], '/invoices/{invoiceId}');
     }
 
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
@@ -56,10 +56,10 @@ class RetrieveInvoice extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndpoint 
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if ((null === $contentType) === false && (200 === $status && false !== mb_strpos(strtolower($contentType), 'application/json'))) {
+        if ((null === $contentType) === false && (200 === $status && false !== stripos(strtolower($contentType), 'application/json'))) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Invoice', 'json');
         }
-        if (false !== mb_strpos(strtolower($contentType), 'application/json')) {
+        if (false !== stripos(strtolower($contentType), 'application/json')) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Error', 'json');
         }
     }

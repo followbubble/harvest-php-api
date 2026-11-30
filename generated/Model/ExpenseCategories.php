@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class ExpenseCategories extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class ExpenseCategories implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -163,5 +167,10 @@ class ExpenseCategories extends \ArrayObject
         $this->links = $links;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['expenseCategories' => ['expense_categories', 'getExpenseCategories', 'setExpenseCategories'], 'perPage' => ['per_page', 'getPerPage', 'setPerPage'], 'totalPages' => ['total_pages', 'getTotalPages', 'setTotalPages'], 'totalEntries' => ['total_entries', 'getTotalEntries', 'setTotalEntries'], 'nextPage' => ['next_page', 'getNextPage', 'setNextPage'], 'previousPage' => ['previous_page', 'getPreviousPage', 'setPreviousPage'], 'page' => ['page', 'getPage', 'setPage'], 'links' => ['links', 'getLinks', 'setLinks']];
     }
 }

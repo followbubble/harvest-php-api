@@ -66,7 +66,7 @@ class ModelTest extends TestCase
                     foreach ($endpoint['responses'] as $statusCode => $response) {
                         if ('default' !== $statusCode) {
                             if (
-                                isset($response['content'], $response['content']['application/json'], $response['content']['application/json']['example'])
+                                isset($response['content'], $response['content']['application/json'], $response['content']['application/json']['example'],$response['content']['application/json']['schema']['$ref'])
                             ) {
                                 $modelName = $this->getFullClassName($response['content']['application/json']['schema']['$ref']);
                                 $example = json_encode($response['content']['application/json']['example']);

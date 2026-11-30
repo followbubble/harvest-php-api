@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class ProjectsProjectIdPatchBody extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class ProjectsProjectIdPatchBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -521,5 +525,10 @@ class ProjectsProjectIdPatchBody extends \ArrayObject
         $this->endsOn = $endsOn;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['clientId' => ['client_id', 'getClientId', 'setClientId'], 'name' => ['name', 'getName', 'setName'], 'code' => ['code', 'getCode', 'setCode'], 'isActive' => ['is_active', 'getIsActive', 'setIsActive'], 'isBillable' => ['is_billable', 'getIsBillable', 'setIsBillable'], 'isFixedFee' => ['is_fixed_fee', 'getIsFixedFee', 'setIsFixedFee'], 'billBy' => ['bill_by', 'getBillBy', 'setBillBy'], 'hourlyRate' => ['hourly_rate', 'getHourlyRate', 'setHourlyRate'], 'budgetBy' => ['budget_by', 'getBudgetBy', 'setBudgetBy'], 'budgetIsMonthly' => ['budget_is_monthly', 'getBudgetIsMonthly', 'setBudgetIsMonthly'], 'budget' => ['budget', 'getBudget', 'setBudget'], 'costBudget' => ['cost_budget', 'getCostBudget', 'setCostBudget'], 'costBudgetIncludeExpenses' => ['cost_budget_include_expenses', 'getCostBudgetIncludeExpenses', 'setCostBudgetIncludeExpenses'], 'notifyWhenOverBudget' => ['notify_when_over_budget', 'getNotifyWhenOverBudget', 'setNotifyWhenOverBudget'], 'overBudgetNotificationPercentage' => ['over_budget_notification_percentage', 'getOverBudgetNotificationPercentage', 'setOverBudgetNotificationPercentage'], 'showBudgetToAll' => ['show_budget_to_all', 'getShowBudgetToAll', 'setShowBudgetToAll'], 'fee' => ['fee', 'getFee', 'setFee'], 'notes' => ['notes', 'getNotes', 'setNotes'], 'startsOn' => ['starts_on', 'getStartsOn', 'setStartsOn'], 'endsOn' => ['ends_on', 'getEndsOn', 'setEndsOn']];
     }
 }

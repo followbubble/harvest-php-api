@@ -55,12 +55,14 @@ class ExpenseInvoiceNormalizer implements DenormalizerInterface, NormalizerInter
             unset($data['id']);
         } elseif (\array_key_exists('id', $data) && null === $data['id']) {
             $object->setId(null);
+            unset($data['id']);
         }
         if (\array_key_exists('number', $data) && null !== $data['number']) {
             $object->setNumber($data['number']);
             unset($data['number']);
         } elseif (\array_key_exists('number', $data) && null === $data['number']) {
             $object->setNumber(null);
+            unset($data['number']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -74,13 +76,13 @@ class ExpenseInvoiceNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('id')) {
+        if ($data->isInitialized('id') && null !== $data->getId()) {
             $dataArray['id'] = $data->getId();
         }
-        if ($data->isInitialized('number')) {
+        if ($data->isInitialized('number') && null !== $data->getNumber()) {
             $dataArray['number'] = $data->getNumber();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

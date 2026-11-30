@@ -58,6 +58,7 @@ class EstimatesEstimateIdMessagesPostBodyNormalizer implements DenormalizerInter
             unset($data['event_type']);
         } elseif (\array_key_exists('event_type', $data) && null === $data['event_type']) {
             $object->setEventType(null);
+            unset($data['event_type']);
         }
         if (\array_key_exists('recipients', $data) && null !== $data['recipients']) {
             $values = [];
@@ -68,24 +69,28 @@ class EstimatesEstimateIdMessagesPostBodyNormalizer implements DenormalizerInter
             unset($data['recipients']);
         } elseif (\array_key_exists('recipients', $data) && null === $data['recipients']) {
             $object->setRecipients(null);
+            unset($data['recipients']);
         }
         if (\array_key_exists('subject', $data) && null !== $data['subject']) {
             $object->setSubject($data['subject']);
             unset($data['subject']);
         } elseif (\array_key_exists('subject', $data) && null === $data['subject']) {
             $object->setSubject(null);
+            unset($data['subject']);
         }
         if (\array_key_exists('body', $data) && null !== $data['body']) {
             $object->setBody($data['body']);
             unset($data['body']);
         } elseif (\array_key_exists('body', $data) && null === $data['body']) {
             $object->setBody(null);
+            unset($data['body']);
         }
         if (\array_key_exists('send_me_a_copy', $data) && null !== $data['send_me_a_copy']) {
             $object->setSendMeACopy($data['send_me_a_copy']);
             unset($data['send_me_a_copy']);
         } elseif (\array_key_exists('send_me_a_copy', $data) && null === $data['send_me_a_copy']) {
             $object->setSendMeACopy(null);
+            unset($data['send_me_a_copy']);
         }
         foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
@@ -99,24 +104,24 @@ class EstimatesEstimateIdMessagesPostBodyNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('eventType')) {
+        if ($data->isInitialized('eventType') && null !== $data->getEventType()) {
             $dataArray['event_type'] = $data->getEventType();
         }
         $values = [];
         foreach ($data->getRecipients() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+            $values[] = null === $value ? null : new \JoliCode\Harvest\Api\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
         }
         $dataArray['recipients'] = $values;
-        if ($data->isInitialized('subject')) {
+        if ($data->isInitialized('subject') && null !== $data->getSubject()) {
             $dataArray['subject'] = $data->getSubject();
         }
-        if ($data->isInitialized('body')) {
+        if ($data->isInitialized('body') && null !== $data->getBody()) {
             $dataArray['body'] = $data->getBody();
         }
-        if ($data->isInitialized('sendMeACopy')) {
+        if ($data->isInitialized('sendMeACopy') && null !== $data->getSendMeACopy()) {
             $dataArray['send_me_a_copy'] = $data->getSendMeACopy();
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

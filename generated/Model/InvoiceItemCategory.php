@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class InvoiceItemCategory extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class InvoiceItemCategory implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -171,5 +175,10 @@ class InvoiceItemCategory extends \ArrayObject
         $this->updatedAt = $updatedAt;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'name' => ['name', 'getName', 'setName'], 'useAsService' => ['use_as_service', 'getUseAsService', 'setUseAsService'], 'useAsExpense' => ['use_as_expense', 'getUseAsExpense', 'setUseAsExpense'], 'createdAt' => ['created_at', 'getCreatedAt', 'setCreatedAt'], 'updatedAt' => ['updated_at', 'getUpdatedAt', 'setUpdatedAt']];
     }
 }

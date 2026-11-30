@@ -70,60 +70,70 @@ class ProjectBudgetReportResultNormalizer implements DenormalizerInterface, Norm
             unset($data['client_id']);
         } elseif (\array_key_exists('client_id', $data) && null === $data['client_id']) {
             $object->setClientId(null);
+            unset($data['client_id']);
         }
         if (\array_key_exists('client_name', $data) && null !== $data['client_name']) {
             $object->setClientName($data['client_name']);
             unset($data['client_name']);
         } elseif (\array_key_exists('client_name', $data) && null === $data['client_name']) {
             $object->setClientName(null);
+            unset($data['client_name']);
         }
         if (\array_key_exists('project_id', $data) && null !== $data['project_id']) {
             $object->setProjectId($data['project_id']);
             unset($data['project_id']);
         } elseif (\array_key_exists('project_id', $data) && null === $data['project_id']) {
             $object->setProjectId(null);
+            unset($data['project_id']);
         }
         if (\array_key_exists('project_name', $data) && null !== $data['project_name']) {
             $object->setProjectName($data['project_name']);
             unset($data['project_name']);
         } elseif (\array_key_exists('project_name', $data) && null === $data['project_name']) {
             $object->setProjectName(null);
+            unset($data['project_name']);
         }
         if (\array_key_exists('budget_is_monthly', $data) && null !== $data['budget_is_monthly']) {
             $object->setBudgetIsMonthly($data['budget_is_monthly']);
             unset($data['budget_is_monthly']);
         } elseif (\array_key_exists('budget_is_monthly', $data) && null === $data['budget_is_monthly']) {
             $object->setBudgetIsMonthly(null);
+            unset($data['budget_is_monthly']);
         }
         if (\array_key_exists('budget_by', $data) && null !== $data['budget_by']) {
             $object->setBudgetBy($data['budget_by']);
             unset($data['budget_by']);
         } elseif (\array_key_exists('budget_by', $data) && null === $data['budget_by']) {
             $object->setBudgetBy(null);
+            unset($data['budget_by']);
         }
         if (\array_key_exists('is_active', $data) && null !== $data['is_active']) {
             $object->setIsActive($data['is_active']);
             unset($data['is_active']);
         } elseif (\array_key_exists('is_active', $data) && null === $data['is_active']) {
             $object->setIsActive(null);
+            unset($data['is_active']);
         }
         if (\array_key_exists('budget', $data) && null !== $data['budget']) {
             $object->setBudget($data['budget']);
             unset($data['budget']);
         } elseif (\array_key_exists('budget', $data) && null === $data['budget']) {
             $object->setBudget(null);
+            unset($data['budget']);
         }
         if (\array_key_exists('budget_spent', $data) && null !== $data['budget_spent']) {
             $object->setBudgetSpent($data['budget_spent']);
             unset($data['budget_spent']);
         } elseif (\array_key_exists('budget_spent', $data) && null === $data['budget_spent']) {
             $object->setBudgetSpent(null);
+            unset($data['budget_spent']);
         }
         if (\array_key_exists('budget_remaining', $data) && null !== $data['budget_remaining']) {
             $object->setBudgetRemaining($data['budget_remaining']);
             unset($data['budget_remaining']);
         } elseif (\array_key_exists('budget_remaining', $data) && null === $data['budget_remaining']) {
             $object->setBudgetRemaining(null);
+            unset($data['budget_remaining']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -137,37 +147,37 @@ class ProjectBudgetReportResultNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('clientId')) {
+        if ($data->isInitialized('clientId') && null !== $data->getClientId()) {
             $dataArray['client_id'] = $data->getClientId();
         }
-        if ($data->isInitialized('clientName')) {
+        if ($data->isInitialized('clientName') && null !== $data->getClientName()) {
             $dataArray['client_name'] = $data->getClientName();
         }
-        if ($data->isInitialized('projectId')) {
+        if ($data->isInitialized('projectId') && null !== $data->getProjectId()) {
             $dataArray['project_id'] = $data->getProjectId();
         }
-        if ($data->isInitialized('projectName')) {
+        if ($data->isInitialized('projectName') && null !== $data->getProjectName()) {
             $dataArray['project_name'] = $data->getProjectName();
         }
-        if ($data->isInitialized('budgetIsMonthly')) {
+        if ($data->isInitialized('budgetIsMonthly') && null !== $data->getBudgetIsMonthly()) {
             $dataArray['budget_is_monthly'] = $data->getBudgetIsMonthly();
         }
-        if ($data->isInitialized('budgetBy')) {
+        if ($data->isInitialized('budgetBy') && null !== $data->getBudgetBy()) {
             $dataArray['budget_by'] = $data->getBudgetBy();
         }
-        if ($data->isInitialized('isActive')) {
+        if ($data->isInitialized('isActive') && null !== $data->getIsActive()) {
             $dataArray['is_active'] = $data->getIsActive();
         }
-        if ($data->isInitialized('budget')) {
+        if ($data->isInitialized('budget') && null !== $data->getBudget()) {
             $dataArray['budget'] = $data->getBudget();
         }
-        if ($data->isInitialized('budgetSpent')) {
+        if ($data->isInitialized('budgetSpent') && null !== $data->getBudgetSpent()) {
             $dataArray['budget_spent'] = $data->getBudgetSpent();
         }
-        if ($data->isInitialized('budgetRemaining')) {
+        if ($data->isInitialized('budgetRemaining') && null !== $data->getBudgetRemaining()) {
             $dataArray['budget_remaining'] = $data->getBudgetRemaining();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

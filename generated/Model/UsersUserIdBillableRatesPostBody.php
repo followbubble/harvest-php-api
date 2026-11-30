@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class UsersUserIdBillableRatesPostBody extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class UsersUserIdBillableRatesPostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -71,5 +75,10 @@ class UsersUserIdBillableRatesPostBody extends \ArrayObject
         $this->startDate = $startDate;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['amount' => ['amount', 'getAmount', 'setAmount'], 'startDate' => ['start_date', 'getStartDate', 'setStartDate']];
     }
 }

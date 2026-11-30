@@ -93,7 +93,7 @@ class InvoiceMessageSubjectAndBodyNormalizer implements DenormalizerInterface, N
         $dataArray['body'] = $data->getBody();
         $dataArray['reminder'] = $data->getReminder();
         $dataArray['thank_you'] = $data->getThankYou();
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

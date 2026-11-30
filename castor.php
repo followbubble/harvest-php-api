@@ -19,9 +19,11 @@ use function Castor\http_request;
 use function Castor\import;
 use function Castor\io;
 
+\defined('CASTOR_USE_CHDIR') || \define('CASTOR_USE_CHDIR', true);
+
 import(__DIR__ . '/tools/php-cs-fixer/castor.php');
 
-const SPEC_URL = 'https://raw.githubusercontent.com/jolicode/harvest-openapi-generator/master/generated/harvest-openapi.yaml';
+const SPEC_URL = 'https://raw.githubusercontent.com/followbubble/harvest-openapi-generator/master/generated/harvest-openapi.yaml';
 
 #[AsTask(description: 'Downloads the last specification and re-generates the SDK', aliases: ['update'])]
 function update(): int

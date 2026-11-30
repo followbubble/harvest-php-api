@@ -33,7 +33,7 @@ class RetrieveUserAssignment extends \JoliCode\Harvest\Api\Runtime\Client\BaseEn
 
     public function getUri(): string
     {
-        return str_replace(['{projectId}', '{userAssignmentId}'], [$this->projectId, $this->userAssignmentId], '/projects/{projectId}/user_assignments/{userAssignmentId}');
+        return str_replace(['{projectId}', '{userAssignmentId}'], [rawurlencode($this->projectId), rawurlencode($this->userAssignmentId)], '/projects/{projectId}/user_assignments/{userAssignmentId}');
     }
 
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
@@ -58,10 +58,10 @@ class RetrieveUserAssignment extends \JoliCode\Harvest\Api\Runtime\Client\BaseEn
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if ((null === $contentType) === false && (200 === $status && false !== mb_strpos(strtolower($contentType), 'application/json'))) {
+        if ((null === $contentType) === false && (200 === $status && false !== stripos(strtolower($contentType), 'application/json'))) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\UserAssignment', 'json');
         }
-        if (false !== mb_strpos(strtolower($contentType), 'application/json')) {
+        if (false !== stripos(strtolower($contentType), 'application/json')) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Error', 'json');
         }
     }

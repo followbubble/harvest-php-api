@@ -55,24 +55,28 @@ class ExpenseReceiptNormalizer implements DenormalizerInterface, NormalizerInter
             unset($data['url']);
         } elseif (\array_key_exists('url', $data) && null === $data['url']) {
             $object->setUrl(null);
+            unset($data['url']);
         }
         if (\array_key_exists('file_name', $data) && null !== $data['file_name']) {
             $object->setFileName($data['file_name']);
             unset($data['file_name']);
         } elseif (\array_key_exists('file_name', $data) && null === $data['file_name']) {
             $object->setFileName(null);
+            unset($data['file_name']);
         }
         if (\array_key_exists('file_size', $data) && null !== $data['file_size']) {
             $object->setFileSize($data['file_size']);
             unset($data['file_size']);
         } elseif (\array_key_exists('file_size', $data) && null === $data['file_size']) {
             $object->setFileSize(null);
+            unset($data['file_size']);
         }
         if (\array_key_exists('content_type', $data) && null !== $data['content_type']) {
             $object->setContentType($data['content_type']);
             unset($data['content_type']);
         } elseif (\array_key_exists('content_type', $data) && null === $data['content_type']) {
             $object->setContentType(null);
+            unset($data['content_type']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -86,19 +90,19 @@ class ExpenseReceiptNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('url')) {
+        if ($data->isInitialized('url') && null !== $data->getUrl()) {
             $dataArray['url'] = $data->getUrl();
         }
-        if ($data->isInitialized('fileName')) {
+        if ($data->isInitialized('fileName') && null !== $data->getFileName()) {
             $dataArray['file_name'] = $data->getFileName();
         }
-        if ($data->isInitialized('fileSize')) {
+        if ($data->isInitialized('fileSize') && null !== $data->getFileSize()) {
             $dataArray['file_size'] = $data->getFileSize();
         }
-        if ($data->isInitialized('contentType')) {
+        if ($data->isInitialized('contentType') && null !== $data->getContentType()) {
             $dataArray['content_type'] = $data->getContentType();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

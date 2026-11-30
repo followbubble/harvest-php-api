@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class ExpensesPostBody extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class ExpensesPostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -246,5 +250,10 @@ class ExpensesPostBody extends \ArrayObject
         $this->receipt = $receipt;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['userId' => ['user_id', 'getUserId', 'setUserId'], 'projectId' => ['project_id', 'getProjectId', 'setProjectId'], 'expenseCategoryId' => ['expense_category_id', 'getExpenseCategoryId', 'setExpenseCategoryId'], 'spentDate' => ['spent_date', 'getSpentDate', 'setSpentDate'], 'units' => ['units', 'getUnits', 'setUnits'], 'totalCost' => ['total_cost', 'getTotalCost', 'setTotalCost'], 'notes' => ['notes', 'getNotes', 'setNotes'], 'billable' => ['billable', 'getBillable', 'setBillable'], 'receipt' => ['receipt', 'getReceipt', 'setReceipt']];
     }
 }

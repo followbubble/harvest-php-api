@@ -58,12 +58,18 @@ class UsersUserIdCostRatesPostBodyNormalizer implements DenormalizerInterface, N
             unset($data['amount']);
         } elseif (\array_key_exists('amount', $data) && null === $data['amount']) {
             $object->setAmount(null);
+            unset($data['amount']);
         }
         if (\array_key_exists('start_date', $data) && null !== $data['start_date']) {
-            $object->setStartDate(\DateTime::createFromFormat('Y-m-d', $data['start_date'])->setTime(0, 0, 0));
+            $date = \DateTime::createFromFormat('Y-m-d', $data['start_date']);
+            if (false === $date) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['start_date'], 'Y-m-d');
+            }
+            $object->setStartDate($date->setTime(0, 0, 0));
             unset($data['start_date']);
         } elseif (\array_key_exists('start_date', $data) && null === $data['start_date']) {
             $object->setStartDate(null);
+            unset($data['start_date']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -78,10 +84,10 @@ class UsersUserIdCostRatesPostBodyNormalizer implements DenormalizerInterface, N
     {
         $dataArray = [];
         $dataArray['amount'] = $data->getAmount();
-        if ($data->isInitialized('startDate')) {
+        if ($data->isInitialized('startDate') && null !== $data->getStartDate()) {
             $dataArray['start_date'] = $data->getStartDate()?->format('Y-m-d');
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

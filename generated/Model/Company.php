@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class Company extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class Company implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -546,5 +550,10 @@ class Company extends \ArrayObject
         $this->teamFeature = $teamFeature;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['baseUri' => ['base_uri', 'getBaseUri', 'setBaseUri'], 'fullDomain' => ['full_domain', 'getFullDomain', 'setFullDomain'], 'name' => ['name', 'getName', 'setName'], 'isActive' => ['is_active', 'getIsActive', 'setIsActive'], 'weekStartDay' => ['week_start_day', 'getWeekStartDay', 'setWeekStartDay'], 'wantsTimestampTimers' => ['wants_timestamp_timers', 'getWantsTimestampTimers', 'setWantsTimestampTimers'], 'timeFormat' => ['time_format', 'getTimeFormat', 'setTimeFormat'], 'dateFormat' => ['date_format', 'getDateFormat', 'setDateFormat'], 'planType' => ['plan_type', 'getPlanType', 'setPlanType'], 'clock' => ['clock', 'getClock', 'setClock'], 'currencyCodeDisplay' => ['currency_code_display', 'getCurrencyCodeDisplay', 'setCurrencyCodeDisplay'], 'currencySymbolDisplay' => ['currency_symbol_display', 'getCurrencySymbolDisplay', 'setCurrencySymbolDisplay'], 'decimalSymbol' => ['decimal_symbol', 'getDecimalSymbol', 'setDecimalSymbol'], 'thousandsSeparator' => ['thousands_separator', 'getThousandsSeparator', 'setThousandsSeparator'], 'colorScheme' => ['color_scheme', 'getColorScheme', 'setColorScheme'], 'weeklyCapacity' => ['weekly_capacity', 'getWeeklyCapacity', 'setWeeklyCapacity'], 'expenseFeature' => ['expense_feature', 'getExpenseFeature', 'setExpenseFeature'], 'invoiceFeature' => ['invoice_feature', 'getInvoiceFeature', 'setInvoiceFeature'], 'estimateFeature' => ['estimate_feature', 'getEstimateFeature', 'setEstimateFeature'], 'approvalFeature' => ['approval_feature', 'getApprovalFeature', 'setApprovalFeature'], 'teamFeature' => ['team_feature', 'getTeamFeature', 'setTeamFeature']];
     }
 }

@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class UsersUserIdTeammatesPatchBody extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class UsersUserIdTeammatesPatchBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -50,5 +54,10 @@ class UsersUserIdTeammatesPatchBody extends \ArrayObject
         $this->teammateIds = $teammateIds;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['teammateIds' => ['teammate_ids', 'getTeammateIds', 'setTeammateIds']];
     }
 }

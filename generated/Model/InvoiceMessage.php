@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class InvoiceMessage extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class InvoiceMessage implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -456,5 +460,10 @@ class InvoiceMessage extends \ArrayObject
         $this->updatedAt = $updatedAt;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'sentBy' => ['sent_by', 'getSentBy', 'setSentBy'], 'sentByEmail' => ['sent_by_email', 'getSentByEmail', 'setSentByEmail'], 'sentFrom' => ['sent_from', 'getSentFrom', 'setSentFrom'], 'sentFromEmail' => ['sent_from_email', 'getSentFromEmail', 'setSentFromEmail'], 'recipients' => ['recipients', 'getRecipients', 'setRecipients'], 'subject' => ['subject', 'getSubject', 'setSubject'], 'body' => ['body', 'getBody', 'setBody'], 'includeLinkToClientInvoice' => ['include_link_to_client_invoice', 'getIncludeLinkToClientInvoice', 'setIncludeLinkToClientInvoice'], 'attachPdf' => ['attach_pdf', 'getAttachPdf', 'setAttachPdf'], 'sendMeACopy' => ['send_me_a_copy', 'getSendMeACopy', 'setSendMeACopy'], 'thankYou' => ['thank_you', 'getThankYou', 'setThankYou'], 'eventType' => ['event_type', 'getEventType', 'setEventType'], 'reminder' => ['reminder', 'getReminder', 'setReminder'], 'sendReminderOn' => ['send_reminder_on', 'getSendReminderOn', 'setSendReminderOn'], 'createdAt' => ['created_at', 'getCreatedAt', 'setCreatedAt'], 'updatedAt' => ['updated_at', 'getUpdatedAt', 'setUpdatedAt']];
     }
 }

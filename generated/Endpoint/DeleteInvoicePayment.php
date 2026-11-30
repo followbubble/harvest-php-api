@@ -33,7 +33,7 @@ class DeleteInvoicePayment extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndp
 
     public function getUri(): string
     {
-        return str_replace(['{invoiceId}', '{paymentId}'], [$this->invoiceId, $this->paymentId], '/invoices/{invoiceId}/payments/{paymentId}');
+        return str_replace(['{invoiceId}', '{paymentId}'], [rawurlencode($this->invoiceId), rawurlencode($this->paymentId)], '/invoices/{invoiceId}/payments/{paymentId}');
     }
 
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
@@ -61,7 +61,7 @@ class DeleteInvoicePayment extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndp
         if (200 === $status) {
             return null;
         }
-        if (false !== mb_strpos(strtolower($contentType), 'application/json')) {
+        if (false !== stripos(strtolower($contentType), 'application/json')) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Error', 'json');
         }
     }

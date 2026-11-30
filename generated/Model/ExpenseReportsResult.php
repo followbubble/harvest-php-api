@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class ExpenseReportsResult extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class ExpenseReportsResult implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -321,5 +325,10 @@ class ExpenseReportsResult extends \ArrayObject
         $this->currency = $currency;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['clientId' => ['client_id', 'getClientId', 'setClientId'], 'clientName' => ['client_name', 'getClientName', 'setClientName'], 'projectId' => ['project_id', 'getProjectId', 'setProjectId'], 'projectName' => ['project_name', 'getProjectName', 'setProjectName'], 'expenseCategoryId' => ['expense_category_id', 'getExpenseCategoryId', 'setExpenseCategoryId'], 'expenseCategoryName' => ['expense_category_name', 'getExpenseCategoryName', 'setExpenseCategoryName'], 'userId' => ['user_id', 'getUserId', 'setUserId'], 'userName' => ['user_name', 'getUserName', 'setUserName'], 'isContractor' => ['is_contractor', 'getIsContractor', 'setIsContractor'], 'totalAmount' => ['total_amount', 'getTotalAmount', 'setTotalAmount'], 'billableAmount' => ['billable_amount', 'getBillableAmount', 'setBillableAmount'], 'currency' => ['currency', 'getCurrency', 'setCurrency']];
     }
 }

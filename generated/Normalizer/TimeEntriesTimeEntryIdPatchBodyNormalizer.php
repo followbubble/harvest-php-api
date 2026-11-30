@@ -58,48 +58,60 @@ class TimeEntriesTimeEntryIdPatchBodyNormalizer implements DenormalizerInterface
             unset($data['project_id']);
         } elseif (\array_key_exists('project_id', $data) && null === $data['project_id']) {
             $object->setProjectId(null);
+            unset($data['project_id']);
         }
         if (\array_key_exists('task_id', $data) && null !== $data['task_id']) {
             $object->setTaskId($data['task_id']);
             unset($data['task_id']);
         } elseif (\array_key_exists('task_id', $data) && null === $data['task_id']) {
             $object->setTaskId(null);
+            unset($data['task_id']);
         }
         if (\array_key_exists('spent_date', $data) && null !== $data['spent_date']) {
-            $object->setSpentDate(\DateTime::createFromFormat('Y-m-d', $data['spent_date'])->setTime(0, 0, 0));
+            $date = \DateTime::createFromFormat('Y-m-d', $data['spent_date']);
+            if (false === $date) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['spent_date'], 'Y-m-d');
+            }
+            $object->setSpentDate($date->setTime(0, 0, 0));
             unset($data['spent_date']);
         } elseif (\array_key_exists('spent_date', $data) && null === $data['spent_date']) {
             $object->setSpentDate(null);
+            unset($data['spent_date']);
         }
         if (\array_key_exists('started_time', $data) && null !== $data['started_time']) {
             $object->setStartedTime($data['started_time']);
             unset($data['started_time']);
         } elseif (\array_key_exists('started_time', $data) && null === $data['started_time']) {
             $object->setStartedTime(null);
+            unset($data['started_time']);
         }
         if (\array_key_exists('ended_time', $data) && null !== $data['ended_time']) {
             $object->setEndedTime($data['ended_time']);
             unset($data['ended_time']);
         } elseif (\array_key_exists('ended_time', $data) && null === $data['ended_time']) {
             $object->setEndedTime(null);
+            unset($data['ended_time']);
         }
         if (\array_key_exists('hours', $data) && null !== $data['hours']) {
             $object->setHours($data['hours']);
             unset($data['hours']);
         } elseif (\array_key_exists('hours', $data) && null === $data['hours']) {
             $object->setHours(null);
+            unset($data['hours']);
         }
         if (\array_key_exists('notes', $data) && null !== $data['notes']) {
             $object->setNotes($data['notes']);
             unset($data['notes']);
         } elseif (\array_key_exists('notes', $data) && null === $data['notes']) {
             $object->setNotes(null);
+            unset($data['notes']);
         }
         if (\array_key_exists('external_reference', $data) && null !== $data['external_reference']) {
             $object->setExternalReference($this->denormalizer->denormalize($data['external_reference'], \JoliCode\Harvest\Api\Model\TimeEntriesTimeEntryIdPatchBodyExternalReference::class, 'json', $context));
             unset($data['external_reference']);
         } elseif (\array_key_exists('external_reference', $data) && null === $data['external_reference']) {
             $object->setExternalReference(null);
+            unset($data['external_reference']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -113,31 +125,31 @@ class TimeEntriesTimeEntryIdPatchBodyNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('projectId')) {
+        if ($data->isInitialized('projectId') && null !== $data->getProjectId()) {
             $dataArray['project_id'] = $data->getProjectId();
         }
-        if ($data->isInitialized('taskId')) {
+        if ($data->isInitialized('taskId') && null !== $data->getTaskId()) {
             $dataArray['task_id'] = $data->getTaskId();
         }
-        if ($data->isInitialized('spentDate')) {
+        if ($data->isInitialized('spentDate') && null !== $data->getSpentDate()) {
             $dataArray['spent_date'] = $data->getSpentDate()?->format('Y-m-d');
         }
-        if ($data->isInitialized('startedTime')) {
+        if ($data->isInitialized('startedTime') && null !== $data->getStartedTime()) {
             $dataArray['started_time'] = $data->getStartedTime();
         }
-        if ($data->isInitialized('endedTime')) {
+        if ($data->isInitialized('endedTime') && null !== $data->getEndedTime()) {
             $dataArray['ended_time'] = $data->getEndedTime();
         }
-        if ($data->isInitialized('hours')) {
+        if ($data->isInitialized('hours') && null !== $data->getHours()) {
             $dataArray['hours'] = $data->getHours();
         }
-        if ($data->isInitialized('notes')) {
+        if ($data->isInitialized('notes') && null !== $data->getNotes()) {
             $dataArray['notes'] = $data->getNotes();
         }
-        if ($data->isInitialized('externalReference')) {
-            $dataArray['external_reference'] = $this->normalizer->normalize($data->getExternalReference(), 'json', $context);
+        if ($data->isInitialized('externalReference') && null !== $data->getExternalReference()) {
+            $dataArray['external_reference'] = null === $data->getExternalReference() ? null : new \JoliCode\Harvest\Api\Runtime\JsonObject($this->normalizer->normalize($data->getExternalReference(), 'json', $context));
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

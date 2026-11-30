@@ -58,30 +58,35 @@ class EstimateMessageNormalizer implements DenormalizerInterface, NormalizerInte
             unset($data['id']);
         } elseif (\array_key_exists('id', $data) && null === $data['id']) {
             $object->setId(null);
+            unset($data['id']);
         }
         if (\array_key_exists('sent_by', $data) && null !== $data['sent_by']) {
             $object->setSentBy($data['sent_by']);
             unset($data['sent_by']);
         } elseif (\array_key_exists('sent_by', $data) && null === $data['sent_by']) {
             $object->setSentBy(null);
+            unset($data['sent_by']);
         }
         if (\array_key_exists('sent_by_email', $data) && null !== $data['sent_by_email']) {
             $object->setSentByEmail($data['sent_by_email']);
             unset($data['sent_by_email']);
         } elseif (\array_key_exists('sent_by_email', $data) && null === $data['sent_by_email']) {
             $object->setSentByEmail(null);
+            unset($data['sent_by_email']);
         }
         if (\array_key_exists('sent_from', $data) && null !== $data['sent_from']) {
             $object->setSentFrom($data['sent_from']);
             unset($data['sent_from']);
         } elseif (\array_key_exists('sent_from', $data) && null === $data['sent_from']) {
             $object->setSentFrom(null);
+            unset($data['sent_from']);
         }
         if (\array_key_exists('sent_from_email', $data) && null !== $data['sent_from_email']) {
             $object->setSentFromEmail($data['sent_from_email']);
             unset($data['sent_from_email']);
         } elseif (\array_key_exists('sent_from_email', $data) && null === $data['sent_from_email']) {
             $object->setSentFromEmail(null);
+            unset($data['sent_from_email']);
         }
         if (\array_key_exists('recipients', $data) && null !== $data['recipients']) {
             $values = [];
@@ -92,42 +97,57 @@ class EstimateMessageNormalizer implements DenormalizerInterface, NormalizerInte
             unset($data['recipients']);
         } elseif (\array_key_exists('recipients', $data) && null === $data['recipients']) {
             $object->setRecipients(null);
+            unset($data['recipients']);
         }
         if (\array_key_exists('subject', $data) && null !== $data['subject']) {
             $object->setSubject($data['subject']);
             unset($data['subject']);
         } elseif (\array_key_exists('subject', $data) && null === $data['subject']) {
             $object->setSubject(null);
+            unset($data['subject']);
         }
         if (\array_key_exists('body', $data) && null !== $data['body']) {
             $object->setBody($data['body']);
             unset($data['body']);
         } elseif (\array_key_exists('body', $data) && null === $data['body']) {
             $object->setBody(null);
+            unset($data['body']);
         }
         if (\array_key_exists('send_me_a_copy', $data) && null !== $data['send_me_a_copy']) {
             $object->setSendMeACopy($data['send_me_a_copy']);
             unset($data['send_me_a_copy']);
         } elseif (\array_key_exists('send_me_a_copy', $data) && null === $data['send_me_a_copy']) {
             $object->setSendMeACopy(null);
+            unset($data['send_me_a_copy']);
         }
         if (\array_key_exists('event_type', $data) && null !== $data['event_type']) {
             $object->setEventType($data['event_type']);
             unset($data['event_type']);
         } elseif (\array_key_exists('event_type', $data) && null === $data['event_type']) {
             $object->setEventType(null);
+            unset($data['event_type']);
         }
         if (\array_key_exists('created_at', $data) && null !== $data['created_at']) {
-            $object->setCreatedAt(\DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['created_at']));
+            $date = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['created_at']);
+            if (false === $date) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['created_at'], 'Y-m-d\TH:i:s\Z');
+            }
+            $object->setCreatedAt($date);
             unset($data['created_at']);
         } elseif (\array_key_exists('created_at', $data) && null === $data['created_at']) {
             $object->setCreatedAt(null);
+            unset($data['created_at']);
         }
         if (\array_key_exists('updated_at', $data) && null !== $data['updated_at']) {
-            $object->setUpdatedAt(\DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['updated_at']));
+            $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['updated_at']);
+            if (false === $date_1) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['updated_at'], 'Y-m-d\TH:i:s\Z');
+            }
+            $object->setUpdatedAt($date_1);
             unset($data['updated_at']);
         } elseif (\array_key_exists('updated_at', $data) && null === $data['updated_at']) {
             $object->setUpdatedAt(null);
+            unset($data['updated_at']);
         }
         foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
@@ -141,47 +161,47 @@ class EstimateMessageNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('id')) {
+        if ($data->isInitialized('id') && null !== $data->getId()) {
             $dataArray['id'] = $data->getId();
         }
-        if ($data->isInitialized('sentBy')) {
+        if ($data->isInitialized('sentBy') && null !== $data->getSentBy()) {
             $dataArray['sent_by'] = $data->getSentBy();
         }
-        if ($data->isInitialized('sentByEmail')) {
+        if ($data->isInitialized('sentByEmail') && null !== $data->getSentByEmail()) {
             $dataArray['sent_by_email'] = $data->getSentByEmail();
         }
-        if ($data->isInitialized('sentFrom')) {
+        if ($data->isInitialized('sentFrom') && null !== $data->getSentFrom()) {
             $dataArray['sent_from'] = $data->getSentFrom();
         }
-        if ($data->isInitialized('sentFromEmail')) {
+        if ($data->isInitialized('sentFromEmail') && null !== $data->getSentFromEmail()) {
             $dataArray['sent_from_email'] = $data->getSentFromEmail();
         }
-        if ($data->isInitialized('recipients')) {
+        if ($data->isInitialized('recipients') && null !== $data->getRecipients()) {
             $values = [];
             foreach ($data->getRecipients() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+                $values[] = null === $value ? null : new \JoliCode\Harvest\Api\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
             }
             $dataArray['recipients'] = $values;
         }
-        if ($data->isInitialized('subject')) {
+        if ($data->isInitialized('subject') && null !== $data->getSubject()) {
             $dataArray['subject'] = $data->getSubject();
         }
-        if ($data->isInitialized('body')) {
+        if ($data->isInitialized('body') && null !== $data->getBody()) {
             $dataArray['body'] = $data->getBody();
         }
-        if ($data->isInitialized('sendMeACopy')) {
+        if ($data->isInitialized('sendMeACopy') && null !== $data->getSendMeACopy()) {
             $dataArray['send_me_a_copy'] = $data->getSendMeACopy();
         }
-        if ($data->isInitialized('eventType')) {
+        if ($data->isInitialized('eventType') && null !== $data->getEventType()) {
             $dataArray['event_type'] = $data->getEventType();
         }
-        if ($data->isInitialized('createdAt')) {
+        if ($data->isInitialized('createdAt') && null !== $data->getCreatedAt()) {
             $dataArray['created_at'] = $data->getCreatedAt()?->format('Y-m-d\TH:i:s\Z');
         }
-        if ($data->isInitialized('updatedAt')) {
+        if ($data->isInitialized('updatedAt') && null !== $data->getUpdatedAt()) {
             $dataArray['updated_at'] = $data->getUpdatedAt()?->format('Y-m-d\TH:i:s\Z');
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

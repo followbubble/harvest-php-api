@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class ContactsPostBody extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class ContactsPostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -246,5 +250,10 @@ class ContactsPostBody extends \ArrayObject
         $this->invoiceRecipientStatus = $invoiceRecipientStatus;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['clientId' => ['client_id', 'getClientId', 'setClientId'], 'title' => ['title', 'getTitle', 'setTitle'], 'firstName' => ['first_name', 'getFirstName', 'setFirstName'], 'lastName' => ['last_name', 'getLastName', 'setLastName'], 'email' => ['email', 'getEmail', 'setEmail'], 'phoneOffice' => ['phone_office', 'getPhoneOffice', 'setPhoneOffice'], 'phoneMobile' => ['phone_mobile', 'getPhoneMobile', 'setPhoneMobile'], 'fax' => ['fax', 'getFax', 'setFax'], 'invoiceRecipientStatus' => ['invoice_recipient_status', 'getInvoiceRecipientStatus', 'setInvoiceRecipientStatus']];
     }
 }

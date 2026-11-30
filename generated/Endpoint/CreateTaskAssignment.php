@@ -32,13 +32,13 @@ class CreateTaskAssignment extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndp
 
     public function getUri(): string
     {
-        return str_replace(['{projectId}'], [$this->projectId], '/projects/{projectId}/task_assignments');
+        return str_replace(['{projectId}'], [rawurlencode($this->projectId)], '/projects/{projectId}/task_assignments');
     }
 
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
     {
         if ($this->body instanceof \JoliCode\Harvest\Api\Model\ProjectsProjectIdTaskAssignmentsPostBody) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+            return [['Content-Type' => ['application/json']], \JoliCode\Harvest\Api\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
 
         return [[], null];
@@ -61,10 +61,10 @@ class CreateTaskAssignment extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndp
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if ((null === $contentType) === false && (201 === $status && false !== mb_strpos(strtolower($contentType), 'application/json'))) {
+        if ((null === $contentType) === false && (201 === $status && false !== stripos(strtolower($contentType), 'application/json'))) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\TaskAssignment', 'json');
         }
-        if (false !== mb_strpos(strtolower($contentType), 'application/json')) {
+        if (false !== stripos(strtolower($contentType), 'application/json')) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Error', 'json');
         }
     }

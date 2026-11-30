@@ -67,30 +67,35 @@ class TasksPostBodyNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['name']);
         } elseif (\array_key_exists('name', $data) && null === $data['name']) {
             $object->setName(null);
+            unset($data['name']);
         }
         if (\array_key_exists('billable_by_default', $data) && null !== $data['billable_by_default']) {
             $object->setBillableByDefault($data['billable_by_default']);
             unset($data['billable_by_default']);
         } elseif (\array_key_exists('billable_by_default', $data) && null === $data['billable_by_default']) {
             $object->setBillableByDefault(null);
+            unset($data['billable_by_default']);
         }
         if (\array_key_exists('default_hourly_rate', $data) && null !== $data['default_hourly_rate']) {
             $object->setDefaultHourlyRate($data['default_hourly_rate']);
             unset($data['default_hourly_rate']);
         } elseif (\array_key_exists('default_hourly_rate', $data) && null === $data['default_hourly_rate']) {
             $object->setDefaultHourlyRate(null);
+            unset($data['default_hourly_rate']);
         }
         if (\array_key_exists('is_default', $data) && null !== $data['is_default']) {
             $object->setIsDefault($data['is_default']);
             unset($data['is_default']);
         } elseif (\array_key_exists('is_default', $data) && null === $data['is_default']) {
             $object->setIsDefault(null);
+            unset($data['is_default']);
         }
         if (\array_key_exists('is_active', $data) && null !== $data['is_active']) {
             $object->setIsActive($data['is_active']);
             unset($data['is_active']);
         } elseif (\array_key_exists('is_active', $data) && null === $data['is_active']) {
             $object->setIsActive(null);
+            unset($data['is_active']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -105,19 +110,19 @@ class TasksPostBodyNormalizer implements DenormalizerInterface, NormalizerInterf
     {
         $dataArray = [];
         $dataArray['name'] = $data->getName();
-        if ($data->isInitialized('billableByDefault')) {
+        if ($data->isInitialized('billableByDefault') && null !== $data->getBillableByDefault()) {
             $dataArray['billable_by_default'] = $data->getBillableByDefault();
         }
-        if ($data->isInitialized('defaultHourlyRate')) {
+        if ($data->isInitialized('defaultHourlyRate') && null !== $data->getDefaultHourlyRate()) {
             $dataArray['default_hourly_rate'] = $data->getDefaultHourlyRate();
         }
-        if ($data->isInitialized('isDefault')) {
+        if ($data->isInitialized('isDefault') && null !== $data->getIsDefault()) {
             $dataArray['is_default'] = $data->getIsDefault();
         }
-        if ($data->isInitialized('isActive')) {
+        if ($data->isInitialized('isActive') && null !== $data->getIsActive()) {
             $dataArray['is_active'] = $data->getIsActive();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

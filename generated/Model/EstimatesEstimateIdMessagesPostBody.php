@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class EstimatesEstimateIdMessagesPostBody extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class EstimatesEstimateIdMessagesPostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -150,5 +154,10 @@ class EstimatesEstimateIdMessagesPostBody extends \ArrayObject
         $this->sendMeACopy = $sendMeACopy;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['eventType' => ['event_type', 'getEventType', 'setEventType'], 'recipients' => ['recipients', 'getRecipients', 'setRecipients'], 'subject' => ['subject', 'getSubject', 'setSubject'], 'body' => ['body', 'getBody', 'setBody'], 'sendMeACopy' => ['send_me_a_copy', 'getSendMeACopy', 'setSendMeACopy']];
     }
 }

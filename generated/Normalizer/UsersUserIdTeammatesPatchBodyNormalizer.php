@@ -59,6 +59,7 @@ class UsersUserIdTeammatesPatchBodyNormalizer implements DenormalizerInterface, 
             unset($data['teammate_ids']);
         } elseif (\array_key_exists('teammate_ids', $data) && null === $data['teammate_ids']) {
             $object->setTeammateIds(null);
+            unset($data['teammate_ids']);
         }
         foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
@@ -77,7 +78,7 @@ class UsersUserIdTeammatesPatchBodyNormalizer implements DenormalizerInterface, 
             $values[] = $value;
         }
         $dataArray['teammate_ids'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class ExpenseReceipt extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class ExpenseReceipt implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -89,5 +93,10 @@ class ExpenseReceipt extends \ArrayObject
         $this->contentType = $contentType;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['url' => ['url', 'getUrl', 'setUrl'], 'fileName' => ['file_name', 'getFileName', 'setFileName'], 'fileSize' => ['file_size', 'getFileSize', 'setFileSize'], 'contentType' => ['content_type', 'getContentType', 'setContentType']];
     }
 }

@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class CompanyPatchBody extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class CompanyPatchBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -71,5 +75,10 @@ class CompanyPatchBody extends \ArrayObject
         $this->weeklyCapacity = $weeklyCapacity;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['wantsTimestampTimers' => ['wants_timestamp_timers', 'getWantsTimestampTimers', 'setWantsTimestampTimers'], 'weeklyCapacity' => ['weekly_capacity', 'getWeeklyCapacity', 'setWeeklyCapacity']];
     }
 }

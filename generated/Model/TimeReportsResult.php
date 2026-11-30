@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class TimeReportsResult extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class TimeReportsResult implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -421,5 +425,10 @@ class TimeReportsResult extends \ArrayObject
         $this->scheduledHours = $scheduledHours;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['clientId' => ['client_id', 'getClientId', 'setClientId'], 'clientName' => ['client_name', 'getClientName', 'setClientName'], 'projectId' => ['project_id', 'getProjectId', 'setProjectId'], 'projectName' => ['project_name', 'getProjectName', 'setProjectName'], 'taskId' => ['task_id', 'getTaskId', 'setTaskId'], 'taskName' => ['task_name', 'getTaskName', 'setTaskName'], 'userId' => ['user_id', 'getUserId', 'setUserId'], 'userName' => ['user_name', 'getUserName', 'setUserName'], 'weeklyCapacity' => ['weekly_capacity', 'getWeeklyCapacity', 'setWeeklyCapacity'], 'avatarUrl' => ['avatar_url', 'getAvatarUrl', 'setAvatarUrl'], 'isContractor' => ['is_contractor', 'getIsContractor', 'setIsContractor'], 'totalHours' => ['total_hours', 'getTotalHours', 'setTotalHours'], 'billableHours' => ['billable_hours', 'getBillableHours', 'setBillableHours'], 'currency' => ['currency', 'getCurrency', 'setCurrency'], 'billableAmount' => ['billable_amount', 'getBillableAmount', 'setBillableAmount'], 'scheduledHours' => ['scheduled_hours', 'getScheduledHours', 'setScheduledHours']];
     }
 }

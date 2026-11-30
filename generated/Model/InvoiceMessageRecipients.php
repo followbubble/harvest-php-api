@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class InvoiceMessageRecipients extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class InvoiceMessageRecipients implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -163,5 +167,10 @@ class InvoiceMessageRecipients extends \ArrayObject
         $this->links = $links;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['invoiceMessageRecipients' => ['invoice_message_recipients', 'getInvoiceMessageRecipients', 'setInvoiceMessageRecipients'], 'perPage' => ['per_page', 'getPerPage', 'setPerPage'], 'totalPages' => ['total_pages', 'getTotalPages', 'setTotalPages'], 'totalEntries' => ['total_entries', 'getTotalEntries', 'setTotalEntries'], 'nextPage' => ['next_page', 'getNextPage', 'setNextPage'], 'previousPage' => ['previous_page', 'getPreviousPage', 'setPreviousPage'], 'page' => ['page', 'getPage', 'setPage'], 'links' => ['links', 'getLinks', 'setLinks']];
     }
 }

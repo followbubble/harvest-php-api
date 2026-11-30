@@ -67,24 +67,28 @@ class ProjectsProjectIdTaskAssignmentsTaskAssignmentIdPatchBodyNormalizer implem
             unset($data['is_active']);
         } elseif (\array_key_exists('is_active', $data) && null === $data['is_active']) {
             $object->setIsActive(null);
+            unset($data['is_active']);
         }
         if (\array_key_exists('billable', $data) && null !== $data['billable']) {
             $object->setBillable($data['billable']);
             unset($data['billable']);
         } elseif (\array_key_exists('billable', $data) && null === $data['billable']) {
             $object->setBillable(null);
+            unset($data['billable']);
         }
         if (\array_key_exists('hourly_rate', $data) && null !== $data['hourly_rate']) {
             $object->setHourlyRate($data['hourly_rate']);
             unset($data['hourly_rate']);
         } elseif (\array_key_exists('hourly_rate', $data) && null === $data['hourly_rate']) {
             $object->setHourlyRate(null);
+            unset($data['hourly_rate']);
         }
         if (\array_key_exists('budget', $data) && null !== $data['budget']) {
             $object->setBudget($data['budget']);
             unset($data['budget']);
         } elseif (\array_key_exists('budget', $data) && null === $data['budget']) {
             $object->setBudget(null);
+            unset($data['budget']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -98,19 +102,19 @@ class ProjectsProjectIdTaskAssignmentsTaskAssignmentIdPatchBodyNormalizer implem
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('isActive')) {
+        if ($data->isInitialized('isActive') && null !== $data->getIsActive()) {
             $dataArray['is_active'] = $data->getIsActive();
         }
-        if ($data->isInitialized('billable')) {
+        if ($data->isInitialized('billable') && null !== $data->getBillable()) {
             $dataArray['billable'] = $data->getBillable();
         }
-        if ($data->isInitialized('hourlyRate')) {
+        if ($data->isInitialized('hourlyRate') && null !== $data->getHourlyRate()) {
             $dataArray['hourly_rate'] = $data->getHourlyRate();
         }
-        if ($data->isInitialized('budget')) {
+        if ($data->isInitialized('budget') && null !== $data->getBudget()) {
             $dataArray['budget'] = $data->getBudget();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

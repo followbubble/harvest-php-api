@@ -61,24 +61,28 @@ class ExpenseCategoriesExpenseCategoryIdPatchBodyNormalizer implements Denormali
             unset($data['name']);
         } elseif (\array_key_exists('name', $data) && null === $data['name']) {
             $object->setName(null);
+            unset($data['name']);
         }
         if (\array_key_exists('unit_name', $data) && null !== $data['unit_name']) {
             $object->setUnitName($data['unit_name']);
             unset($data['unit_name']);
         } elseif (\array_key_exists('unit_name', $data) && null === $data['unit_name']) {
             $object->setUnitName(null);
+            unset($data['unit_name']);
         }
         if (\array_key_exists('unit_price', $data) && null !== $data['unit_price']) {
             $object->setUnitPrice($data['unit_price']);
             unset($data['unit_price']);
         } elseif (\array_key_exists('unit_price', $data) && null === $data['unit_price']) {
             $object->setUnitPrice(null);
+            unset($data['unit_price']);
         }
         if (\array_key_exists('is_active', $data) && null !== $data['is_active']) {
             $object->setIsActive($data['is_active']);
             unset($data['is_active']);
         } elseif (\array_key_exists('is_active', $data) && null === $data['is_active']) {
             $object->setIsActive(null);
+            unset($data['is_active']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -92,19 +96,19 @@ class ExpenseCategoriesExpenseCategoryIdPatchBodyNormalizer implements Denormali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('name')) {
+        if ($data->isInitialized('name') && null !== $data->getName()) {
             $dataArray['name'] = $data->getName();
         }
-        if ($data->isInitialized('unitName')) {
+        if ($data->isInitialized('unitName') && null !== $data->getUnitName()) {
             $dataArray['unit_name'] = $data->getUnitName();
         }
-        if ($data->isInitialized('unitPrice')) {
+        if ($data->isInitialized('unitPrice') && null !== $data->getUnitPrice()) {
             $dataArray['unit_price'] = $data->getUnitPrice();
         }
-        if ($data->isInitialized('isActive')) {
+        if ($data->isInitialized('isActive') && null !== $data->getIsActive()) {
             $dataArray['is_active'] = $data->getIsActive();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class EstimateMessage extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class EstimateMessage implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -325,5 +329,10 @@ class EstimateMessage extends \ArrayObject
         $this->updatedAt = $updatedAt;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'sentBy' => ['sent_by', 'getSentBy', 'setSentBy'], 'sentByEmail' => ['sent_by_email', 'getSentByEmail', 'setSentByEmail'], 'sentFrom' => ['sent_from', 'getSentFrom', 'setSentFrom'], 'sentFromEmail' => ['sent_from_email', 'getSentFromEmail', 'setSentFromEmail'], 'recipients' => ['recipients', 'getRecipients', 'setRecipients'], 'subject' => ['subject', 'getSubject', 'setSubject'], 'body' => ['body', 'getBody', 'setBody'], 'sendMeACopy' => ['send_me_a_copy', 'getSendMeACopy', 'setSendMeACopy'], 'eventType' => ['event_type', 'getEventType', 'setEventType'], 'createdAt' => ['created_at', 'getCreatedAt', 'setCreatedAt'], 'updatedAt' => ['updated_at', 'getUpdatedAt', 'setUpdatedAt']];
     }
 }

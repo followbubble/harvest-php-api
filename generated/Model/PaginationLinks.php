@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class PaginationLinks extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class PaginationLinks implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -121,5 +125,10 @@ class PaginationLinks extends \ArrayObject
         $this->next = $next;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['first' => ['first', 'getFirst', 'setFirst'], 'last' => ['last', 'getLast', 'setLast'], 'previous' => ['previous', 'getPrevious', 'setPrevious'], 'next' => ['next', 'getNext', 'setNext']];
     }
 }

@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class UninvoicedReportResult extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class UninvoicedReportResult implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -246,5 +250,10 @@ class UninvoicedReportResult extends \ArrayObject
         $this->uninvoicedAmount = $uninvoicedAmount;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['clientId' => ['client_id', 'getClientId', 'setClientId'], 'clientName' => ['client_name', 'getClientName', 'setClientName'], 'projectId' => ['project_id', 'getProjectId', 'setProjectId'], 'projectName' => ['project_name', 'getProjectName', 'setProjectName'], 'currency' => ['currency', 'getCurrency', 'setCurrency'], 'totalHours' => ['total_hours', 'getTotalHours', 'setTotalHours'], 'uninvoicedHours' => ['uninvoiced_hours', 'getUninvoicedHours', 'setUninvoicedHours'], 'uninvoicedExpenses' => ['uninvoiced_expenses', 'getUninvoicedExpenses', 'setUninvoicedExpenses'], 'uninvoicedAmount' => ['uninvoiced_amount', 'getUninvoicedAmount', 'setUninvoicedAmount']];
     }
 }

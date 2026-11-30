@@ -64,54 +64,67 @@ class ExpensesExpenseIdPatchBodyNormalizer implements DenormalizerInterface, Nor
             unset($data['project_id']);
         } elseif (\array_key_exists('project_id', $data) && null === $data['project_id']) {
             $object->setProjectId(null);
+            unset($data['project_id']);
         }
         if (\array_key_exists('expense_category_id', $data) && null !== $data['expense_category_id']) {
             $object->setExpenseCategoryId($data['expense_category_id']);
             unset($data['expense_category_id']);
         } elseif (\array_key_exists('expense_category_id', $data) && null === $data['expense_category_id']) {
             $object->setExpenseCategoryId(null);
+            unset($data['expense_category_id']);
         }
         if (\array_key_exists('spent_date', $data) && null !== $data['spent_date']) {
-            $object->setSpentDate(\DateTime::createFromFormat('Y-m-d', $data['spent_date'])->setTime(0, 0, 0));
+            $date = \DateTime::createFromFormat('Y-m-d', $data['spent_date']);
+            if (false === $date) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['spent_date'], 'Y-m-d');
+            }
+            $object->setSpentDate($date->setTime(0, 0, 0));
             unset($data['spent_date']);
         } elseif (\array_key_exists('spent_date', $data) && null === $data['spent_date']) {
             $object->setSpentDate(null);
+            unset($data['spent_date']);
         }
         if (\array_key_exists('units', $data) && null !== $data['units']) {
             $object->setUnits($data['units']);
             unset($data['units']);
         } elseif (\array_key_exists('units', $data) && null === $data['units']) {
             $object->setUnits(null);
+            unset($data['units']);
         }
         if (\array_key_exists('total_cost', $data) && null !== $data['total_cost']) {
             $object->setTotalCost($data['total_cost']);
             unset($data['total_cost']);
         } elseif (\array_key_exists('total_cost', $data) && null === $data['total_cost']) {
             $object->setTotalCost(null);
+            unset($data['total_cost']);
         }
         if (\array_key_exists('notes', $data) && null !== $data['notes']) {
             $object->setNotes($data['notes']);
             unset($data['notes']);
         } elseif (\array_key_exists('notes', $data) && null === $data['notes']) {
             $object->setNotes(null);
+            unset($data['notes']);
         }
         if (\array_key_exists('billable', $data) && null !== $data['billable']) {
             $object->setBillable($data['billable']);
             unset($data['billable']);
         } elseif (\array_key_exists('billable', $data) && null === $data['billable']) {
             $object->setBillable(null);
+            unset($data['billable']);
         }
         if (\array_key_exists('receipt', $data) && null !== $data['receipt']) {
             $object->setReceipt($data['receipt']);
             unset($data['receipt']);
         } elseif (\array_key_exists('receipt', $data) && null === $data['receipt']) {
             $object->setReceipt(null);
+            unset($data['receipt']);
         }
         if (\array_key_exists('delete_receipt', $data) && null !== $data['delete_receipt']) {
             $object->setDeleteReceipt($data['delete_receipt']);
             unset($data['delete_receipt']);
         } elseif (\array_key_exists('delete_receipt', $data) && null === $data['delete_receipt']) {
             $object->setDeleteReceipt(null);
+            unset($data['delete_receipt']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -125,34 +138,34 @@ class ExpensesExpenseIdPatchBodyNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('projectId')) {
+        if ($data->isInitialized('projectId') && null !== $data->getProjectId()) {
             $dataArray['project_id'] = $data->getProjectId();
         }
-        if ($data->isInitialized('expenseCategoryId')) {
+        if ($data->isInitialized('expenseCategoryId') && null !== $data->getExpenseCategoryId()) {
             $dataArray['expense_category_id'] = $data->getExpenseCategoryId();
         }
-        if ($data->isInitialized('spentDate')) {
+        if ($data->isInitialized('spentDate') && null !== $data->getSpentDate()) {
             $dataArray['spent_date'] = $data->getSpentDate()?->format('Y-m-d');
         }
-        if ($data->isInitialized('units')) {
+        if ($data->isInitialized('units') && null !== $data->getUnits()) {
             $dataArray['units'] = $data->getUnits();
         }
-        if ($data->isInitialized('totalCost')) {
+        if ($data->isInitialized('totalCost') && null !== $data->getTotalCost()) {
             $dataArray['total_cost'] = $data->getTotalCost();
         }
-        if ($data->isInitialized('notes')) {
+        if ($data->isInitialized('notes') && null !== $data->getNotes()) {
             $dataArray['notes'] = $data->getNotes();
         }
-        if ($data->isInitialized('billable')) {
+        if ($data->isInitialized('billable') && null !== $data->getBillable()) {
             $dataArray['billable'] = $data->getBillable();
         }
-        if ($data->isInitialized('receipt')) {
+        if ($data->isInitialized('receipt') && null !== $data->getReceipt()) {
             $dataArray['receipt'] = $data->getReceipt();
         }
-        if ($data->isInitialized('deleteReceipt')) {
+        if ($data->isInitialized('deleteReceipt') && null !== $data->getDeleteReceipt()) {
             $dataArray['delete_receipt'] = $data->getDeleteReceipt();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

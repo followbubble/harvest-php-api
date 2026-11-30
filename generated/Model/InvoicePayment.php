@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class InvoicePayment extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class InvoicePayment implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -296,5 +300,10 @@ class InvoicePayment extends \ArrayObject
         $this->updatedAt = $updatedAt;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'amount' => ['amount', 'getAmount', 'setAmount'], 'paidAt' => ['paid_at', 'getPaidAt', 'setPaidAt'], 'paidDate' => ['paid_date', 'getPaidDate', 'setPaidDate'], 'recordedBy' => ['recorded_by', 'getRecordedBy', 'setRecordedBy'], 'recordedByEmail' => ['recorded_by_email', 'getRecordedByEmail', 'setRecordedByEmail'], 'notes' => ['notes', 'getNotes', 'setNotes'], 'transactionId' => ['transaction_id', 'getTransactionId', 'setTransactionId'], 'paymentGateway' => ['payment_gateway', 'getPaymentGateway', 'setPaymentGateway'], 'createdAt' => ['created_at', 'getCreatedAt', 'setCreatedAt'], 'updatedAt' => ['updated_at', 'getUpdatedAt', 'setUpdatedAt']];
     }
 }

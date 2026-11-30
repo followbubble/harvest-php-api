@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class ProjectsProjectIdTaskAssignmentsTaskAssignmentIdPatchBody extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class ProjectsProjectIdTaskAssignmentsTaskAssignmentIdPatchBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -121,5 +125,10 @@ class ProjectsProjectIdTaskAssignmentsTaskAssignmentIdPatchBody extends \ArrayOb
         $this->budget = $budget;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['isActive' => ['is_active', 'getIsActive', 'setIsActive'], 'billable' => ['billable', 'getBillable', 'setBillable'], 'hourlyRate' => ['hourly_rate', 'getHourlyRate', 'setHourlyRate'], 'budget' => ['budget', 'getBudget', 'setBudget']];
     }
 }

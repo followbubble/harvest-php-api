@@ -58,66 +58,93 @@ class InvoicePaymentNormalizer implements DenormalizerInterface, NormalizerInter
             unset($data['id']);
         } elseif (\array_key_exists('id', $data) && null === $data['id']) {
             $object->setId(null);
+            unset($data['id']);
         }
         if (\array_key_exists('amount', $data) && null !== $data['amount']) {
             $object->setAmount($data['amount']);
             unset($data['amount']);
         } elseif (\array_key_exists('amount', $data) && null === $data['amount']) {
             $object->setAmount(null);
+            unset($data['amount']);
         }
         if (\array_key_exists('paid_at', $data) && null !== $data['paid_at']) {
-            $object->setPaidAt(\DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['paid_at']));
+            $date = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['paid_at']);
+            if (false === $date) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['paid_at'], 'Y-m-d\TH:i:s\Z');
+            }
+            $object->setPaidAt($date);
             unset($data['paid_at']);
         } elseif (\array_key_exists('paid_at', $data) && null === $data['paid_at']) {
             $object->setPaidAt(null);
+            unset($data['paid_at']);
         }
         if (\array_key_exists('paid_date', $data) && null !== $data['paid_date']) {
-            $object->setPaidDate(\DateTime::createFromFormat('Y-m-d', $data['paid_date'])->setTime(0, 0, 0));
+            $date_1 = \DateTime::createFromFormat('Y-m-d', $data['paid_date']);
+            if (false === $date_1) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['paid_date'], 'Y-m-d');
+            }
+            $object->setPaidDate($date_1->setTime(0, 0, 0));
             unset($data['paid_date']);
         } elseif (\array_key_exists('paid_date', $data) && null === $data['paid_date']) {
             $object->setPaidDate(null);
+            unset($data['paid_date']);
         }
         if (\array_key_exists('recorded_by', $data) && null !== $data['recorded_by']) {
             $object->setRecordedBy($data['recorded_by']);
             unset($data['recorded_by']);
         } elseif (\array_key_exists('recorded_by', $data) && null === $data['recorded_by']) {
             $object->setRecordedBy(null);
+            unset($data['recorded_by']);
         }
         if (\array_key_exists('recorded_by_email', $data) && null !== $data['recorded_by_email']) {
             $object->setRecordedByEmail($data['recorded_by_email']);
             unset($data['recorded_by_email']);
         } elseif (\array_key_exists('recorded_by_email', $data) && null === $data['recorded_by_email']) {
             $object->setRecordedByEmail(null);
+            unset($data['recorded_by_email']);
         }
         if (\array_key_exists('notes', $data) && null !== $data['notes']) {
             $object->setNotes($data['notes']);
             unset($data['notes']);
         } elseif (\array_key_exists('notes', $data) && null === $data['notes']) {
             $object->setNotes(null);
+            unset($data['notes']);
         }
         if (\array_key_exists('transaction_id', $data) && null !== $data['transaction_id']) {
             $object->setTransactionId($data['transaction_id']);
             unset($data['transaction_id']);
         } elseif (\array_key_exists('transaction_id', $data) && null === $data['transaction_id']) {
             $object->setTransactionId(null);
+            unset($data['transaction_id']);
         }
         if (\array_key_exists('payment_gateway', $data) && null !== $data['payment_gateway']) {
             $object->setPaymentGateway($this->denormalizer->denormalize($data['payment_gateway'], \JoliCode\Harvest\Api\Model\InvoicePaymentPaymentGateway::class, 'json', $context));
             unset($data['payment_gateway']);
         } elseif (\array_key_exists('payment_gateway', $data) && null === $data['payment_gateway']) {
             $object->setPaymentGateway(null);
+            unset($data['payment_gateway']);
         }
         if (\array_key_exists('created_at', $data) && null !== $data['created_at']) {
-            $object->setCreatedAt(\DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['created_at']));
+            $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['created_at']);
+            if (false === $date_2) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['created_at'], 'Y-m-d\TH:i:s\Z');
+            }
+            $object->setCreatedAt($date_2);
             unset($data['created_at']);
         } elseif (\array_key_exists('created_at', $data) && null === $data['created_at']) {
             $object->setCreatedAt(null);
+            unset($data['created_at']);
         }
         if (\array_key_exists('updated_at', $data) && null !== $data['updated_at']) {
-            $object->setUpdatedAt(\DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['updated_at']));
+            $date_3 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['updated_at']);
+            if (false === $date_3) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['updated_at'], 'Y-m-d\TH:i:s\Z');
+            }
+            $object->setUpdatedAt($date_3);
             unset($data['updated_at']);
         } elseif (\array_key_exists('updated_at', $data) && null === $data['updated_at']) {
             $object->setUpdatedAt(null);
+            unset($data['updated_at']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -131,40 +158,40 @@ class InvoicePaymentNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('id')) {
+        if ($data->isInitialized('id') && null !== $data->getId()) {
             $dataArray['id'] = $data->getId();
         }
-        if ($data->isInitialized('amount')) {
+        if ($data->isInitialized('amount') && null !== $data->getAmount()) {
             $dataArray['amount'] = $data->getAmount();
         }
-        if ($data->isInitialized('paidAt')) {
+        if ($data->isInitialized('paidAt') && null !== $data->getPaidAt()) {
             $dataArray['paid_at'] = $data->getPaidAt()?->format('Y-m-d\TH:i:s\Z');
         }
-        if ($data->isInitialized('paidDate')) {
+        if ($data->isInitialized('paidDate') && null !== $data->getPaidDate()) {
             $dataArray['paid_date'] = $data->getPaidDate()?->format('Y-m-d');
         }
-        if ($data->isInitialized('recordedBy')) {
+        if ($data->isInitialized('recordedBy') && null !== $data->getRecordedBy()) {
             $dataArray['recorded_by'] = $data->getRecordedBy();
         }
-        if ($data->isInitialized('recordedByEmail')) {
+        if ($data->isInitialized('recordedByEmail') && null !== $data->getRecordedByEmail()) {
             $dataArray['recorded_by_email'] = $data->getRecordedByEmail();
         }
-        if ($data->isInitialized('notes')) {
+        if ($data->isInitialized('notes') && null !== $data->getNotes()) {
             $dataArray['notes'] = $data->getNotes();
         }
-        if ($data->isInitialized('transactionId')) {
+        if ($data->isInitialized('transactionId') && null !== $data->getTransactionId()) {
             $dataArray['transaction_id'] = $data->getTransactionId();
         }
-        if ($data->isInitialized('paymentGateway')) {
-            $dataArray['payment_gateway'] = $this->normalizer->normalize($data->getPaymentGateway(), 'json', $context);
+        if ($data->isInitialized('paymentGateway') && null !== $data->getPaymentGateway()) {
+            $dataArray['payment_gateway'] = null === $data->getPaymentGateway() ? null : new \JoliCode\Harvest\Api\Runtime\JsonObject($this->normalizer->normalize($data->getPaymentGateway(), 'json', $context));
         }
-        if ($data->isInitialized('createdAt')) {
+        if ($data->isInitialized('createdAt') && null !== $data->getCreatedAt()) {
             $dataArray['created_at'] = $data->getCreatedAt()?->format('Y-m-d\TH:i:s\Z');
         }
-        if ($data->isInitialized('updatedAt')) {
+        if ($data->isInitialized('updatedAt') && null !== $data->getUpdatedAt()) {
             $dataArray['updated_at'] = $data->getUpdatedAt()?->format('Y-m-d\TH:i:s\Z');
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

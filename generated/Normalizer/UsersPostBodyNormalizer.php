@@ -70,60 +70,70 @@ class UsersPostBodyNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['first_name']);
         } elseif (\array_key_exists('first_name', $data) && null === $data['first_name']) {
             $object->setFirstName(null);
+            unset($data['first_name']);
         }
         if (\array_key_exists('last_name', $data) && null !== $data['last_name']) {
             $object->setLastName($data['last_name']);
             unset($data['last_name']);
         } elseif (\array_key_exists('last_name', $data) && null === $data['last_name']) {
             $object->setLastName(null);
+            unset($data['last_name']);
         }
         if (\array_key_exists('email', $data) && null !== $data['email']) {
             $object->setEmail($data['email']);
             unset($data['email']);
         } elseif (\array_key_exists('email', $data) && null === $data['email']) {
             $object->setEmail(null);
+            unset($data['email']);
         }
         if (\array_key_exists('timezone', $data) && null !== $data['timezone']) {
             $object->setTimezone($data['timezone']);
             unset($data['timezone']);
         } elseif (\array_key_exists('timezone', $data) && null === $data['timezone']) {
             $object->setTimezone(null);
+            unset($data['timezone']);
         }
         if (\array_key_exists('has_access_to_all_future_projects', $data) && null !== $data['has_access_to_all_future_projects']) {
             $object->setHasAccessToAllFutureProjects($data['has_access_to_all_future_projects']);
             unset($data['has_access_to_all_future_projects']);
         } elseif (\array_key_exists('has_access_to_all_future_projects', $data) && null === $data['has_access_to_all_future_projects']) {
             $object->setHasAccessToAllFutureProjects(null);
+            unset($data['has_access_to_all_future_projects']);
         }
         if (\array_key_exists('is_contractor', $data) && null !== $data['is_contractor']) {
             $object->setIsContractor($data['is_contractor']);
             unset($data['is_contractor']);
         } elseif (\array_key_exists('is_contractor', $data) && null === $data['is_contractor']) {
             $object->setIsContractor(null);
+            unset($data['is_contractor']);
         }
         if (\array_key_exists('is_active', $data) && null !== $data['is_active']) {
             $object->setIsActive($data['is_active']);
             unset($data['is_active']);
         } elseif (\array_key_exists('is_active', $data) && null === $data['is_active']) {
             $object->setIsActive(null);
+            unset($data['is_active']);
         }
         if (\array_key_exists('weekly_capacity', $data) && null !== $data['weekly_capacity']) {
             $object->setWeeklyCapacity($data['weekly_capacity']);
             unset($data['weekly_capacity']);
         } elseif (\array_key_exists('weekly_capacity', $data) && null === $data['weekly_capacity']) {
             $object->setWeeklyCapacity(null);
+            unset($data['weekly_capacity']);
         }
         if (\array_key_exists('default_hourly_rate', $data) && null !== $data['default_hourly_rate']) {
             $object->setDefaultHourlyRate($data['default_hourly_rate']);
             unset($data['default_hourly_rate']);
         } elseif (\array_key_exists('default_hourly_rate', $data) && null === $data['default_hourly_rate']) {
             $object->setDefaultHourlyRate(null);
+            unset($data['default_hourly_rate']);
         }
         if (\array_key_exists('cost_rate', $data) && null !== $data['cost_rate']) {
             $object->setCostRate($data['cost_rate']);
             unset($data['cost_rate']);
         } elseif (\array_key_exists('cost_rate', $data) && null === $data['cost_rate']) {
             $object->setCostRate(null);
+            unset($data['cost_rate']);
         }
         if (\array_key_exists('roles', $data) && null !== $data['roles']) {
             $values = [];
@@ -134,6 +144,7 @@ class UsersPostBodyNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['roles']);
         } elseif (\array_key_exists('roles', $data) && null === $data['roles']) {
             $object->setRoles(null);
+            unset($data['roles']);
         }
         if (\array_key_exists('access_roles', $data) && null !== $data['access_roles']) {
             $values_1 = [];
@@ -144,6 +155,7 @@ class UsersPostBodyNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['access_roles']);
         } elseif (\array_key_exists('access_roles', $data) && null === $data['access_roles']) {
             $object->setAccessRoles(null);
+            unset($data['access_roles']);
         }
         foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
@@ -160,42 +172,42 @@ class UsersPostBodyNormalizer implements DenormalizerInterface, NormalizerInterf
         $dataArray['first_name'] = $data->getFirstName();
         $dataArray['last_name'] = $data->getLastName();
         $dataArray['email'] = $data->getEmail();
-        if ($data->isInitialized('timezone')) {
+        if ($data->isInitialized('timezone') && null !== $data->getTimezone()) {
             $dataArray['timezone'] = $data->getTimezone();
         }
-        if ($data->isInitialized('hasAccessToAllFutureProjects')) {
+        if ($data->isInitialized('hasAccessToAllFutureProjects') && null !== $data->getHasAccessToAllFutureProjects()) {
             $dataArray['has_access_to_all_future_projects'] = $data->getHasAccessToAllFutureProjects();
         }
-        if ($data->isInitialized('isContractor')) {
+        if ($data->isInitialized('isContractor') && null !== $data->getIsContractor()) {
             $dataArray['is_contractor'] = $data->getIsContractor();
         }
-        if ($data->isInitialized('isActive')) {
+        if ($data->isInitialized('isActive') && null !== $data->getIsActive()) {
             $dataArray['is_active'] = $data->getIsActive();
         }
-        if ($data->isInitialized('weeklyCapacity')) {
+        if ($data->isInitialized('weeklyCapacity') && null !== $data->getWeeklyCapacity()) {
             $dataArray['weekly_capacity'] = $data->getWeeklyCapacity();
         }
-        if ($data->isInitialized('defaultHourlyRate')) {
+        if ($data->isInitialized('defaultHourlyRate') && null !== $data->getDefaultHourlyRate()) {
             $dataArray['default_hourly_rate'] = $data->getDefaultHourlyRate();
         }
-        if ($data->isInitialized('costRate')) {
+        if ($data->isInitialized('costRate') && null !== $data->getCostRate()) {
             $dataArray['cost_rate'] = $data->getCostRate();
         }
-        if ($data->isInitialized('roles')) {
+        if ($data->isInitialized('roles') && null !== $data->getRoles()) {
             $values = [];
             foreach ($data->getRoles() as $value) {
                 $values[] = $value;
             }
             $dataArray['roles'] = $values;
         }
-        if ($data->isInitialized('accessRoles')) {
+        if ($data->isInitialized('accessRoles') && null !== $data->getAccessRoles()) {
             $values_1 = [];
             foreach ($data->getAccessRoles() as $value_1) {
                 $values_1[] = $value_1;
             }
             $dataArray['access_roles'] = $values_1;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

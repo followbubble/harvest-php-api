@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class InvoicesInvoiceIdPaymentsPostBody extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class InvoicesInvoiceIdPaymentsPostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -146,5 +150,10 @@ class InvoicesInvoiceIdPaymentsPostBody extends \ArrayObject
         $this->sendThankYou = $sendThankYou;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['amount' => ['amount', 'getAmount', 'setAmount'], 'paidAt' => ['paid_at', 'getPaidAt', 'setPaidAt'], 'paidDate' => ['paid_date', 'getPaidDate', 'setPaidDate'], 'notes' => ['notes', 'getNotes', 'setNotes'], 'sendThankYou' => ['send_thank_you', 'getSendThankYou', 'setSendThankYou']];
     }
 }

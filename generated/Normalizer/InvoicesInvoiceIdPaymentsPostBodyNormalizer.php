@@ -61,30 +61,43 @@ class InvoicesInvoiceIdPaymentsPostBodyNormalizer implements DenormalizerInterfa
             unset($data['amount']);
         } elseif (\array_key_exists('amount', $data) && null === $data['amount']) {
             $object->setAmount(null);
+            unset($data['amount']);
         }
         if (\array_key_exists('paid_at', $data) && null !== $data['paid_at']) {
-            $object->setPaidAt(\DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['paid_at']));
+            $date = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['paid_at']);
+            if (false === $date) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['paid_at'], 'Y-m-d\TH:i:s\Z');
+            }
+            $object->setPaidAt($date);
             unset($data['paid_at']);
         } elseif (\array_key_exists('paid_at', $data) && null === $data['paid_at']) {
             $object->setPaidAt(null);
+            unset($data['paid_at']);
         }
         if (\array_key_exists('paid_date', $data) && null !== $data['paid_date']) {
-            $object->setPaidDate(\DateTime::createFromFormat('Y-m-d', $data['paid_date'])->setTime(0, 0, 0));
+            $date_1 = \DateTime::createFromFormat('Y-m-d', $data['paid_date']);
+            if (false === $date_1) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['paid_date'], 'Y-m-d');
+            }
+            $object->setPaidDate($date_1->setTime(0, 0, 0));
             unset($data['paid_date']);
         } elseif (\array_key_exists('paid_date', $data) && null === $data['paid_date']) {
             $object->setPaidDate(null);
+            unset($data['paid_date']);
         }
         if (\array_key_exists('notes', $data) && null !== $data['notes']) {
             $object->setNotes($data['notes']);
             unset($data['notes']);
         } elseif (\array_key_exists('notes', $data) && null === $data['notes']) {
             $object->setNotes(null);
+            unset($data['notes']);
         }
         if (\array_key_exists('send_thank_you', $data) && null !== $data['send_thank_you']) {
             $object->setSendThankYou($data['send_thank_you']);
             unset($data['send_thank_you']);
         } elseif (\array_key_exists('send_thank_you', $data) && null === $data['send_thank_you']) {
             $object->setSendThankYou(null);
+            unset($data['send_thank_you']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -99,19 +112,19 @@ class InvoicesInvoiceIdPaymentsPostBodyNormalizer implements DenormalizerInterfa
     {
         $dataArray = [];
         $dataArray['amount'] = $data->getAmount();
-        if ($data->isInitialized('paidAt')) {
+        if ($data->isInitialized('paidAt') && null !== $data->getPaidAt()) {
             $dataArray['paid_at'] = $data->getPaidAt()?->format('Y-m-d\TH:i:s\Z');
         }
-        if ($data->isInitialized('paidDate')) {
+        if ($data->isInitialized('paidDate') && null !== $data->getPaidDate()) {
             $dataArray['paid_date'] = $data->getPaidDate()?->format('Y-m-d');
         }
-        if ($data->isInitialized('notes')) {
+        if ($data->isInitialized('notes') && null !== $data->getNotes()) {
             $dataArray['notes'] = $data->getNotes();
         }
-        if ($data->isInitialized('sendThankYou')) {
+        if ($data->isInitialized('sendThankYou') && null !== $data->getSendThankYou()) {
             $dataArray['send_thank_you'] = $data->getSendThankYou();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

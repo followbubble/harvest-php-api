@@ -67,54 +67,71 @@ class TaskAssignmentNormalizer implements DenormalizerInterface, NormalizerInter
             unset($data['id']);
         } elseif (\array_key_exists('id', $data) && null === $data['id']) {
             $object->setId(null);
+            unset($data['id']);
         }
         if (\array_key_exists('project', $data) && null !== $data['project']) {
             $object->setProject($this->denormalizer->denormalize($data['project'], \JoliCode\Harvest\Api\Model\TaskAssignmentProject::class, 'json', $context));
             unset($data['project']);
         } elseif (\array_key_exists('project', $data) && null === $data['project']) {
             $object->setProject(null);
+            unset($data['project']);
         }
         if (\array_key_exists('task', $data) && null !== $data['task']) {
             $object->setTask($this->denormalizer->denormalize($data['task'], \JoliCode\Harvest\Api\Model\TaskAssignmentTask::class, 'json', $context));
             unset($data['task']);
         } elseif (\array_key_exists('task', $data) && null === $data['task']) {
             $object->setTask(null);
+            unset($data['task']);
         }
         if (\array_key_exists('is_active', $data) && null !== $data['is_active']) {
             $object->setIsActive($data['is_active']);
             unset($data['is_active']);
         } elseif (\array_key_exists('is_active', $data) && null === $data['is_active']) {
             $object->setIsActive(null);
+            unset($data['is_active']);
         }
         if (\array_key_exists('billable', $data) && null !== $data['billable']) {
             $object->setBillable($data['billable']);
             unset($data['billable']);
         } elseif (\array_key_exists('billable', $data) && null === $data['billable']) {
             $object->setBillable(null);
+            unset($data['billable']);
         }
         if (\array_key_exists('hourly_rate', $data) && null !== $data['hourly_rate']) {
             $object->setHourlyRate($data['hourly_rate']);
             unset($data['hourly_rate']);
         } elseif (\array_key_exists('hourly_rate', $data) && null === $data['hourly_rate']) {
             $object->setHourlyRate(null);
+            unset($data['hourly_rate']);
         }
         if (\array_key_exists('budget', $data) && null !== $data['budget']) {
             $object->setBudget($data['budget']);
             unset($data['budget']);
         } elseif (\array_key_exists('budget', $data) && null === $data['budget']) {
             $object->setBudget(null);
+            unset($data['budget']);
         }
         if (\array_key_exists('created_at', $data) && null !== $data['created_at']) {
-            $object->setCreatedAt(\DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['created_at']));
+            $date = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['created_at']);
+            if (false === $date) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['created_at'], 'Y-m-d\TH:i:s\Z');
+            }
+            $object->setCreatedAt($date);
             unset($data['created_at']);
         } elseif (\array_key_exists('created_at', $data) && null === $data['created_at']) {
             $object->setCreatedAt(null);
+            unset($data['created_at']);
         }
         if (\array_key_exists('updated_at', $data) && null !== $data['updated_at']) {
-            $object->setUpdatedAt(\DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['updated_at']));
+            $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['updated_at']);
+            if (false === $date_1) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['updated_at'], 'Y-m-d\TH:i:s\Z');
+            }
+            $object->setUpdatedAt($date_1);
             unset($data['updated_at']);
         } elseif (\array_key_exists('updated_at', $data) && null === $data['updated_at']) {
             $object->setUpdatedAt(null);
+            unset($data['updated_at']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -128,34 +145,34 @@ class TaskAssignmentNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('id')) {
+        if ($data->isInitialized('id') && null !== $data->getId()) {
             $dataArray['id'] = $data->getId();
         }
-        if ($data->isInitialized('project')) {
-            $dataArray['project'] = $this->normalizer->normalize($data->getProject(), 'json', $context);
+        if ($data->isInitialized('project') && null !== $data->getProject()) {
+            $dataArray['project'] = null === $data->getProject() ? null : new \JoliCode\Harvest\Api\Runtime\JsonObject($this->normalizer->normalize($data->getProject(), 'json', $context));
         }
-        if ($data->isInitialized('task')) {
-            $dataArray['task'] = $this->normalizer->normalize($data->getTask(), 'json', $context);
+        if ($data->isInitialized('task') && null !== $data->getTask()) {
+            $dataArray['task'] = null === $data->getTask() ? null : new \JoliCode\Harvest\Api\Runtime\JsonObject($this->normalizer->normalize($data->getTask(), 'json', $context));
         }
-        if ($data->isInitialized('isActive')) {
+        if ($data->isInitialized('isActive') && null !== $data->getIsActive()) {
             $dataArray['is_active'] = $data->getIsActive();
         }
-        if ($data->isInitialized('billable')) {
+        if ($data->isInitialized('billable') && null !== $data->getBillable()) {
             $dataArray['billable'] = $data->getBillable();
         }
-        if ($data->isInitialized('hourlyRate')) {
+        if ($data->isInitialized('hourlyRate') && null !== $data->getHourlyRate()) {
             $dataArray['hourly_rate'] = $data->getHourlyRate();
         }
-        if ($data->isInitialized('budget')) {
+        if ($data->isInitialized('budget') && null !== $data->getBudget()) {
             $dataArray['budget'] = $data->getBudget();
         }
-        if ($data->isInitialized('createdAt')) {
+        if ($data->isInitialized('createdAt') && null !== $data->getCreatedAt()) {
             $dataArray['created_at'] = $data->getCreatedAt()?->format('Y-m-d\TH:i:s\Z');
         }
-        if ($data->isInitialized('updatedAt')) {
+        if ($data->isInitialized('updatedAt') && null !== $data->getUpdatedAt()) {
             $dataArray['updated_at'] = $data->getUpdatedAt()?->format('Y-m-d\TH:i:s\Z');
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

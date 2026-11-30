@@ -67,48 +67,64 @@ class TaskNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             unset($data['id']);
         } elseif (\array_key_exists('id', $data) && null === $data['id']) {
             $object->setId(null);
+            unset($data['id']);
         }
         if (\array_key_exists('name', $data) && null !== $data['name']) {
             $object->setName($data['name']);
             unset($data['name']);
         } elseif (\array_key_exists('name', $data) && null === $data['name']) {
             $object->setName(null);
+            unset($data['name']);
         }
         if (\array_key_exists('billable_by_default', $data) && null !== $data['billable_by_default']) {
             $object->setBillableByDefault($data['billable_by_default']);
             unset($data['billable_by_default']);
         } elseif (\array_key_exists('billable_by_default', $data) && null === $data['billable_by_default']) {
             $object->setBillableByDefault(null);
+            unset($data['billable_by_default']);
         }
         if (\array_key_exists('default_hourly_rate', $data) && null !== $data['default_hourly_rate']) {
             $object->setDefaultHourlyRate($data['default_hourly_rate']);
             unset($data['default_hourly_rate']);
         } elseif (\array_key_exists('default_hourly_rate', $data) && null === $data['default_hourly_rate']) {
             $object->setDefaultHourlyRate(null);
+            unset($data['default_hourly_rate']);
         }
         if (\array_key_exists('is_default', $data) && null !== $data['is_default']) {
             $object->setIsDefault($data['is_default']);
             unset($data['is_default']);
         } elseif (\array_key_exists('is_default', $data) && null === $data['is_default']) {
             $object->setIsDefault(null);
+            unset($data['is_default']);
         }
         if (\array_key_exists('is_active', $data) && null !== $data['is_active']) {
             $object->setIsActive($data['is_active']);
             unset($data['is_active']);
         } elseif (\array_key_exists('is_active', $data) && null === $data['is_active']) {
             $object->setIsActive(null);
+            unset($data['is_active']);
         }
         if (\array_key_exists('created_at', $data) && null !== $data['created_at']) {
-            $object->setCreatedAt(\DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['created_at']));
+            $date = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['created_at']);
+            if (false === $date) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['created_at'], 'Y-m-d\TH:i:s\Z');
+            }
+            $object->setCreatedAt($date);
             unset($data['created_at']);
         } elseif (\array_key_exists('created_at', $data) && null === $data['created_at']) {
             $object->setCreatedAt(null);
+            unset($data['created_at']);
         }
         if (\array_key_exists('updated_at', $data) && null !== $data['updated_at']) {
-            $object->setUpdatedAt(\DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['updated_at']));
+            $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['updated_at']);
+            if (false === $date_1) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['updated_at'], 'Y-m-d\TH:i:s\Z');
+            }
+            $object->setUpdatedAt($date_1);
             unset($data['updated_at']);
         } elseif (\array_key_exists('updated_at', $data) && null === $data['updated_at']) {
             $object->setUpdatedAt(null);
+            unset($data['updated_at']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -122,31 +138,31 @@ class TaskNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('id')) {
+        if ($data->isInitialized('id') && null !== $data->getId()) {
             $dataArray['id'] = $data->getId();
         }
-        if ($data->isInitialized('name')) {
+        if ($data->isInitialized('name') && null !== $data->getName()) {
             $dataArray['name'] = $data->getName();
         }
-        if ($data->isInitialized('billableByDefault')) {
+        if ($data->isInitialized('billableByDefault') && null !== $data->getBillableByDefault()) {
             $dataArray['billable_by_default'] = $data->getBillableByDefault();
         }
-        if ($data->isInitialized('defaultHourlyRate')) {
+        if ($data->isInitialized('defaultHourlyRate') && null !== $data->getDefaultHourlyRate()) {
             $dataArray['default_hourly_rate'] = $data->getDefaultHourlyRate();
         }
-        if ($data->isInitialized('isDefault')) {
+        if ($data->isInitialized('isDefault') && null !== $data->getIsDefault()) {
             $dataArray['is_default'] = $data->getIsDefault();
         }
-        if ($data->isInitialized('isActive')) {
+        if ($data->isInitialized('isActive') && null !== $data->getIsActive()) {
             $dataArray['is_active'] = $data->getIsActive();
         }
-        if ($data->isInitialized('createdAt')) {
+        if ($data->isInitialized('createdAt') && null !== $data->getCreatedAt()) {
             $dataArray['created_at'] = $data->getCreatedAt()?->format('Y-m-d\TH:i:s\Z');
         }
-        if ($data->isInitialized('updatedAt')) {
+        if ($data->isInitialized('updatedAt') && null !== $data->getUpdatedAt()) {
             $dataArray['updated_at'] = $data->getUpdatedAt()?->format('Y-m-d\TH:i:s\Z');
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

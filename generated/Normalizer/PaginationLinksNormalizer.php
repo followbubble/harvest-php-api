@@ -63,12 +63,14 @@ class PaginationLinksNormalizer implements DenormalizerInterface, NormalizerInte
             unset($data['previous']);
         } elseif (\array_key_exists('previous', $data) && null === $data['previous']) {
             $object->setPrevious(null);
+            unset($data['previous']);
         }
         if (\array_key_exists('next', $data) && null !== $data['next']) {
             $object->setNext($data['next']);
             unset($data['next']);
         } elseif (\array_key_exists('next', $data) && null === $data['next']) {
             $object->setNext(null);
+            unset($data['next']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -84,13 +86,13 @@ class PaginationLinksNormalizer implements DenormalizerInterface, NormalizerInte
         $dataArray = [];
         $dataArray['first'] = $data->getFirst();
         $dataArray['last'] = $data->getLast();
-        if ($data->isInitialized('previous')) {
+        if ($data->isInitialized('previous') && null !== $data->getPrevious()) {
             $dataArray['previous'] = $data->getPrevious();
         }
-        if ($data->isInitialized('next')) {
+        if ($data->isInitialized('next') && null !== $data->getNext()) {
             $dataArray['next'] = $data->getNext();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

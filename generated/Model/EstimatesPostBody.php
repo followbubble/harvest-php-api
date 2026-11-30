@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class EstimatesPostBody extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class EstimatesPostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -300,5 +304,10 @@ class EstimatesPostBody extends \ArrayObject
         $this->lineItems = $lineItems;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['clientId' => ['client_id', 'getClientId', 'setClientId'], 'number' => ['number', 'getNumber', 'setNumber'], 'purchaseOrder' => ['purchase_order', 'getPurchaseOrder', 'setPurchaseOrder'], 'tax' => ['tax', 'getTax', 'setTax'], 'tax2' => ['tax2', 'getTax2', 'setTax2'], 'discount' => ['discount', 'getDiscount', 'setDiscount'], 'subject' => ['subject', 'getSubject', 'setSubject'], 'notes' => ['notes', 'getNotes', 'setNotes'], 'currency' => ['currency', 'getCurrency', 'setCurrency'], 'issueDate' => ['issue_date', 'getIssueDate', 'setIssueDate'], 'lineItems' => ['line_items', 'getLineItems', 'setLineItems']];
     }
 }

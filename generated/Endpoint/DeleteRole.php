@@ -31,7 +31,7 @@ class DeleteRole extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndpoint imple
 
     public function getUri(): string
     {
-        return str_replace(['{roleId}'], [$this->roleId], '/roles/{roleId}');
+        return str_replace(['{roleId}'], [rawurlencode($this->roleId)], '/roles/{roleId}');
     }
 
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
@@ -59,7 +59,7 @@ class DeleteRole extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndpoint imple
         if (200 === $status) {
             return null;
         }
-        if (false !== mb_strpos(strtolower($contentType), 'application/json')) {
+        if (false !== stripos(strtolower($contentType), 'application/json')) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Error', 'json');
         }
     }

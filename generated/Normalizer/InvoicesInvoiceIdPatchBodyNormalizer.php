@@ -64,84 +64,106 @@ class InvoicesInvoiceIdPatchBodyNormalizer implements DenormalizerInterface, Nor
             unset($data['client_id']);
         } elseif (\array_key_exists('client_id', $data) && null === $data['client_id']) {
             $object->setClientId(null);
+            unset($data['client_id']);
         }
         if (\array_key_exists('retainer_id', $data) && null !== $data['retainer_id']) {
             $object->setRetainerId($data['retainer_id']);
             unset($data['retainer_id']);
         } elseif (\array_key_exists('retainer_id', $data) && null === $data['retainer_id']) {
             $object->setRetainerId(null);
+            unset($data['retainer_id']);
         }
         if (\array_key_exists('estimate_id', $data) && null !== $data['estimate_id']) {
             $object->setEstimateId($data['estimate_id']);
             unset($data['estimate_id']);
         } elseif (\array_key_exists('estimate_id', $data) && null === $data['estimate_id']) {
             $object->setEstimateId(null);
+            unset($data['estimate_id']);
         }
         if (\array_key_exists('number', $data) && null !== $data['number']) {
             $object->setNumber($data['number']);
             unset($data['number']);
         } elseif (\array_key_exists('number', $data) && null === $data['number']) {
             $object->setNumber(null);
+            unset($data['number']);
         }
         if (\array_key_exists('purchase_order', $data) && null !== $data['purchase_order']) {
             $object->setPurchaseOrder($data['purchase_order']);
             unset($data['purchase_order']);
         } elseif (\array_key_exists('purchase_order', $data) && null === $data['purchase_order']) {
             $object->setPurchaseOrder(null);
+            unset($data['purchase_order']);
         }
         if (\array_key_exists('tax', $data) && null !== $data['tax']) {
             $object->setTax($data['tax']);
             unset($data['tax']);
         } elseif (\array_key_exists('tax', $data) && null === $data['tax']) {
             $object->setTax(null);
+            unset($data['tax']);
         }
         if (\array_key_exists('tax2', $data) && null !== $data['tax2']) {
             $object->setTax2($data['tax2']);
             unset($data['tax2']);
         } elseif (\array_key_exists('tax2', $data) && null === $data['tax2']) {
             $object->setTax2(null);
+            unset($data['tax2']);
         }
         if (\array_key_exists('discount', $data) && null !== $data['discount']) {
             $object->setDiscount($data['discount']);
             unset($data['discount']);
         } elseif (\array_key_exists('discount', $data) && null === $data['discount']) {
             $object->setDiscount(null);
+            unset($data['discount']);
         }
         if (\array_key_exists('subject', $data) && null !== $data['subject']) {
             $object->setSubject($data['subject']);
             unset($data['subject']);
         } elseif (\array_key_exists('subject', $data) && null === $data['subject']) {
             $object->setSubject(null);
+            unset($data['subject']);
         }
         if (\array_key_exists('notes', $data) && null !== $data['notes']) {
             $object->setNotes($data['notes']);
             unset($data['notes']);
         } elseif (\array_key_exists('notes', $data) && null === $data['notes']) {
             $object->setNotes(null);
+            unset($data['notes']);
         }
         if (\array_key_exists('currency', $data) && null !== $data['currency']) {
             $object->setCurrency($data['currency']);
             unset($data['currency']);
         } elseif (\array_key_exists('currency', $data) && null === $data['currency']) {
             $object->setCurrency(null);
+            unset($data['currency']);
         }
         if (\array_key_exists('issue_date', $data) && null !== $data['issue_date']) {
-            $object->setIssueDate(\DateTime::createFromFormat('Y-m-d', $data['issue_date'])->setTime(0, 0, 0));
+            $date = \DateTime::createFromFormat('Y-m-d', $data['issue_date']);
+            if (false === $date) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['issue_date'], 'Y-m-d');
+            }
+            $object->setIssueDate($date->setTime(0, 0, 0));
             unset($data['issue_date']);
         } elseif (\array_key_exists('issue_date', $data) && null === $data['issue_date']) {
             $object->setIssueDate(null);
+            unset($data['issue_date']);
         }
         if (\array_key_exists('due_date', $data) && null !== $data['due_date']) {
-            $object->setDueDate(\DateTime::createFromFormat('Y-m-d', $data['due_date'])->setTime(0, 0, 0));
+            $date_1 = \DateTime::createFromFormat('Y-m-d', $data['due_date']);
+            if (false === $date_1) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['due_date'], 'Y-m-d');
+            }
+            $object->setDueDate($date_1->setTime(0, 0, 0));
             unset($data['due_date']);
         } elseif (\array_key_exists('due_date', $data) && null === $data['due_date']) {
             $object->setDueDate(null);
+            unset($data['due_date']);
         }
         if (\array_key_exists('payment_term', $data) && null !== $data['payment_term']) {
             $object->setPaymentTerm($data['payment_term']);
             unset($data['payment_term']);
         } elseif (\array_key_exists('payment_term', $data) && null === $data['payment_term']) {
             $object->setPaymentTerm(null);
+            unset($data['payment_term']);
         }
         if (\array_key_exists('payment_options', $data) && null !== $data['payment_options']) {
             $values = [];
@@ -152,6 +174,7 @@ class InvoicesInvoiceIdPatchBodyNormalizer implements DenormalizerInterface, Nor
             unset($data['payment_options']);
         } elseif (\array_key_exists('payment_options', $data) && null === $data['payment_options']) {
             $object->setPaymentOptions(null);
+            unset($data['payment_options']);
         }
         if (\array_key_exists('line_items', $data) && null !== $data['line_items']) {
             $values_1 = [];
@@ -162,6 +185,7 @@ class InvoicesInvoiceIdPatchBodyNormalizer implements DenormalizerInterface, Nor
             unset($data['line_items']);
         } elseif (\array_key_exists('line_items', $data) && null === $data['line_items']) {
             $object->setLineItems(null);
+            unset($data['line_items']);
         }
         foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
@@ -175,63 +199,63 @@ class InvoicesInvoiceIdPatchBodyNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('clientId')) {
+        if ($data->isInitialized('clientId') && null !== $data->getClientId()) {
             $dataArray['client_id'] = $data->getClientId();
         }
-        if ($data->isInitialized('retainerId')) {
+        if ($data->isInitialized('retainerId') && null !== $data->getRetainerId()) {
             $dataArray['retainer_id'] = $data->getRetainerId();
         }
-        if ($data->isInitialized('estimateId')) {
+        if ($data->isInitialized('estimateId') && null !== $data->getEstimateId()) {
             $dataArray['estimate_id'] = $data->getEstimateId();
         }
-        if ($data->isInitialized('number')) {
+        if ($data->isInitialized('number') && null !== $data->getNumber()) {
             $dataArray['number'] = $data->getNumber();
         }
-        if ($data->isInitialized('purchaseOrder')) {
+        if ($data->isInitialized('purchaseOrder') && null !== $data->getPurchaseOrder()) {
             $dataArray['purchase_order'] = $data->getPurchaseOrder();
         }
-        if ($data->isInitialized('tax')) {
+        if ($data->isInitialized('tax') && null !== $data->getTax()) {
             $dataArray['tax'] = $data->getTax();
         }
-        if ($data->isInitialized('tax2')) {
+        if ($data->isInitialized('tax2') && null !== $data->getTax2()) {
             $dataArray['tax2'] = $data->getTax2();
         }
-        if ($data->isInitialized('discount')) {
+        if ($data->isInitialized('discount') && null !== $data->getDiscount()) {
             $dataArray['discount'] = $data->getDiscount();
         }
-        if ($data->isInitialized('subject')) {
+        if ($data->isInitialized('subject') && null !== $data->getSubject()) {
             $dataArray['subject'] = $data->getSubject();
         }
-        if ($data->isInitialized('notes')) {
+        if ($data->isInitialized('notes') && null !== $data->getNotes()) {
             $dataArray['notes'] = $data->getNotes();
         }
-        if ($data->isInitialized('currency')) {
+        if ($data->isInitialized('currency') && null !== $data->getCurrency()) {
             $dataArray['currency'] = $data->getCurrency();
         }
-        if ($data->isInitialized('issueDate')) {
+        if ($data->isInitialized('issueDate') && null !== $data->getIssueDate()) {
             $dataArray['issue_date'] = $data->getIssueDate()?->format('Y-m-d');
         }
-        if ($data->isInitialized('dueDate')) {
+        if ($data->isInitialized('dueDate') && null !== $data->getDueDate()) {
             $dataArray['due_date'] = $data->getDueDate()?->format('Y-m-d');
         }
-        if ($data->isInitialized('paymentTerm')) {
+        if ($data->isInitialized('paymentTerm') && null !== $data->getPaymentTerm()) {
             $dataArray['payment_term'] = $data->getPaymentTerm();
         }
-        if ($data->isInitialized('paymentOptions')) {
+        if ($data->isInitialized('paymentOptions') && null !== $data->getPaymentOptions()) {
             $values = [];
             foreach ($data->getPaymentOptions() as $value) {
                 $values[] = $value;
             }
             $dataArray['payment_options'] = $values;
         }
-        if ($data->isInitialized('lineItems')) {
+        if ($data->isInitialized('lineItems') && null !== $data->getLineItems()) {
             $values_1 = [];
             foreach ($data->getLineItems() as $value_1) {
-                $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = null === $value_1 ? null : new \JoliCode\Harvest\Api\Runtime\JsonObject($this->normalizer->normalize($value_1, 'json', $context));
             }
             $dataArray['line_items'] = $values_1;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

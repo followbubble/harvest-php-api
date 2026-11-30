@@ -31,7 +31,7 @@ class RetrieveEstimateItemCategory extends \JoliCode\Harvest\Api\Runtime\Client\
 
     public function getUri(): string
     {
-        return str_replace(['{estimateItemCategoryId}'], [$this->estimateItemCategoryId], '/estimate_item_categories/{estimateItemCategoryId}');
+        return str_replace(['{estimateItemCategoryId}'], [rawurlencode($this->estimateItemCategoryId)], '/estimate_item_categories/{estimateItemCategoryId}');
     }
 
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
@@ -56,10 +56,10 @@ class RetrieveEstimateItemCategory extends \JoliCode\Harvest\Api\Runtime\Client\
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if ((null === $contentType) === false && (200 === $status && false !== mb_strpos(strtolower($contentType), 'application/json'))) {
+        if ((null === $contentType) === false && (200 === $status && false !== stripos(strtolower($contentType), 'application/json'))) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\EstimateItemCategory', 'json');
         }
-        if (false !== mb_strpos(strtolower($contentType), 'application/json')) {
+        if (false !== stripos(strtolower($contentType), 'application/json')) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Error', 'json');
         }
     }

@@ -75,12 +75,14 @@ class ContactsNormalizer implements DenormalizerInterface, NormalizerInterface, 
             unset($data['next_page']);
         } elseif (\array_key_exists('next_page', $data) && null === $data['next_page']) {
             $object->setNextPage(null);
+            unset($data['next_page']);
         }
         if (\array_key_exists('previous_page', $data) && null !== $data['previous_page']) {
             $object->setPreviousPage($data['previous_page']);
             unset($data['previous_page']);
         } elseif (\array_key_exists('previous_page', $data) && null === $data['previous_page']) {
             $object->setPreviousPage(null);
+            unset($data['previous_page']);
         }
         if (\array_key_exists('page', $data)) {
             $object->setPage($data['page']);
@@ -104,7 +106,7 @@ class ContactsNormalizer implements DenormalizerInterface, NormalizerInterface, 
         $dataArray = [];
         $values = [];
         foreach ($data->getContacts() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+            $values[] = null === $value ? null : new \JoliCode\Harvest\Api\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
         }
         $dataArray['contacts'] = $values;
         $dataArray['per_page'] = $data->getPerPage();
@@ -113,8 +115,8 @@ class ContactsNormalizer implements DenormalizerInterface, NormalizerInterface, 
         $dataArray['next_page'] = $data->getNextPage();
         $dataArray['previous_page'] = $data->getPreviousPage();
         $dataArray['page'] = $data->getPage();
-        $dataArray['links'] = $this->normalizer->normalize($data->getLinks(), 'json', $context);
-        foreach ($data as $key => $value_1) {
+        $dataArray['links'] = null === $data->getLinks() ? null : new \JoliCode\Harvest\Api\Runtime\JsonObject($this->normalizer->normalize($data->getLinks(), 'json', $context));
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

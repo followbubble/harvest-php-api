@@ -58,12 +58,14 @@ class CompanyPatchBodyNormalizer implements DenormalizerInterface, NormalizerInt
             unset($data['wants_timestamp_timers']);
         } elseif (\array_key_exists('wants_timestamp_timers', $data) && null === $data['wants_timestamp_timers']) {
             $object->setWantsTimestampTimers(null);
+            unset($data['wants_timestamp_timers']);
         }
         if (\array_key_exists('weekly_capacity', $data) && null !== $data['weekly_capacity']) {
             $object->setWeeklyCapacity($data['weekly_capacity']);
             unset($data['weekly_capacity']);
         } elseif (\array_key_exists('weekly_capacity', $data) && null === $data['weekly_capacity']) {
             $object->setWeeklyCapacity(null);
+            unset($data['weekly_capacity']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -77,13 +79,13 @@ class CompanyPatchBodyNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('wantsTimestampTimers')) {
+        if ($data->isInitialized('wantsTimestampTimers') && null !== $data->getWantsTimestampTimers()) {
             $dataArray['wants_timestamp_timers'] = $data->getWantsTimestampTimers();
         }
-        if ($data->isInitialized('weeklyCapacity')) {
+        if ($data->isInitialized('weeklyCapacity') && null !== $data->getWeeklyCapacity()) {
             $dataArray['weekly_capacity'] = $data->getWeeklyCapacity();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

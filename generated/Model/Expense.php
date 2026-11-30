@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class Expense extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class Expense implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -521,5 +525,10 @@ class Expense extends \ArrayObject
         $this->updatedAt = $updatedAt;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'client' => ['client', 'getClient', 'setClient'], 'project' => ['project', 'getProject', 'setProject'], 'expenseCategory' => ['expense_category', 'getExpenseCategory', 'setExpenseCategory'], 'user' => ['user', 'getUser', 'setUser'], 'userAssignment' => ['user_assignment', 'getUserAssignment', 'setUserAssignment'], 'receipt' => ['receipt', 'getReceipt', 'setReceipt'], 'invoice' => ['invoice', 'getInvoice', 'setInvoice'], 'notes' => ['notes', 'getNotes', 'setNotes'], 'units' => ['units', 'getUnits', 'setUnits'], 'totalCost' => ['total_cost', 'getTotalCost', 'setTotalCost'], 'billable' => ['billable', 'getBillable', 'setBillable'], 'isClosed' => ['is_closed', 'getIsClosed', 'setIsClosed'], 'approvalStatus' => ['approval_status', 'getApprovalStatus', 'setApprovalStatus'], 'isLocked' => ['is_locked', 'getIsLocked', 'setIsLocked'], 'isBilled' => ['is_billed', 'getIsBilled', 'setIsBilled'], 'lockedReason' => ['locked_reason', 'getLockedReason', 'setLockedReason'], 'spentDate' => ['spent_date', 'getSpentDate', 'setSpentDate'], 'createdAt' => ['created_at', 'getCreatedAt', 'setCreatedAt'], 'updatedAt' => ['updated_at', 'getUpdatedAt', 'setUpdatedAt']];
     }
 }

@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class ProjectBudgetReportResult extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class ProjectBudgetReportResult implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -271,5 +275,10 @@ class ProjectBudgetReportResult extends \ArrayObject
         $this->budgetRemaining = $budgetRemaining;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['clientId' => ['client_id', 'getClientId', 'setClientId'], 'clientName' => ['client_name', 'getClientName', 'setClientName'], 'projectId' => ['project_id', 'getProjectId', 'setProjectId'], 'projectName' => ['project_name', 'getProjectName', 'setProjectName'], 'budgetIsMonthly' => ['budget_is_monthly', 'getBudgetIsMonthly', 'setBudgetIsMonthly'], 'budgetBy' => ['budget_by', 'getBudgetBy', 'setBudgetBy'], 'isActive' => ['is_active', 'getIsActive', 'setIsActive'], 'budget' => ['budget', 'getBudget', 'setBudget'], 'budgetSpent' => ['budget_spent', 'getBudgetSpent', 'setBudgetSpent'], 'budgetRemaining' => ['budget_remaining', 'getBudgetRemaining', 'setBudgetRemaining']];
     }
 }

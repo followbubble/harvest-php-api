@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class UserAssignment extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class UserAssignment implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -271,5 +275,10 @@ class UserAssignment extends \ArrayObject
         $this->updatedAt = $updatedAt;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'project' => ['project', 'getProject', 'setProject'], 'user' => ['user', 'getUser', 'setUser'], 'isActive' => ['is_active', 'getIsActive', 'setIsActive'], 'isProjectManager' => ['is_project_manager', 'getIsProjectManager', 'setIsProjectManager'], 'useDefaultRates' => ['use_default_rates', 'getUseDefaultRates', 'setUseDefaultRates'], 'hourlyRate' => ['hourly_rate', 'getHourlyRate', 'setHourlyRate'], 'budget' => ['budget', 'getBudget', 'setBudget'], 'createdAt' => ['created_at', 'getCreatedAt', 'setCreatedAt'], 'updatedAt' => ['updated_at', 'getUpdatedAt', 'setUpdatedAt']];
     }
 }

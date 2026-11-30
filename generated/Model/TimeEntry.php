@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class TimeEntry extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class TimeEntry implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -746,5 +750,10 @@ class TimeEntry extends \ArrayObject
         $this->updatedAt = $updatedAt;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'spentDate' => ['spent_date', 'getSpentDate', 'setSpentDate'], 'user' => ['user', 'getUser', 'setUser'], 'userAssignment' => ['user_assignment', 'getUserAssignment', 'setUserAssignment'], 'client' => ['client', 'getClient', 'setClient'], 'project' => ['project', 'getProject', 'setProject'], 'task' => ['task', 'getTask', 'setTask'], 'taskAssignment' => ['task_assignment', 'getTaskAssignment', 'setTaskAssignment'], 'externalReference' => ['external_reference', 'getExternalReference', 'setExternalReference'], 'invoice' => ['invoice', 'getInvoice', 'setInvoice'], 'hours' => ['hours', 'getHours', 'setHours'], 'hoursWithoutTimer' => ['hours_without_timer', 'getHoursWithoutTimer', 'setHoursWithoutTimer'], 'roundedHours' => ['rounded_hours', 'getRoundedHours', 'setRoundedHours'], 'notes' => ['notes', 'getNotes', 'setNotes'], 'isLocked' => ['is_locked', 'getIsLocked', 'setIsLocked'], 'lockedReason' => ['locked_reason', 'getLockedReason', 'setLockedReason'], 'isClosed' => ['is_closed', 'getIsClosed', 'setIsClosed'], 'approvalStatus' => ['approval_status', 'getApprovalStatus', 'setApprovalStatus'], 'isBilled' => ['is_billed', 'getIsBilled', 'setIsBilled'], 'timerStartedAt' => ['timer_started_at', 'getTimerStartedAt', 'setTimerStartedAt'], 'startedTime' => ['started_time', 'getStartedTime', 'setStartedTime'], 'endedTime' => ['ended_time', 'getEndedTime', 'setEndedTime'], 'isRunning' => ['is_running', 'getIsRunning', 'setIsRunning'], 'billable' => ['billable', 'getBillable', 'setBillable'], 'budgeted' => ['budgeted', 'getBudgeted', 'setBudgeted'], 'billableRate' => ['billable_rate', 'getBillableRate', 'setBillableRate'], 'costRate' => ['cost_rate', 'getCostRate', 'setCostRate'], 'createdAt' => ['created_at', 'getCreatedAt', 'setCreatedAt'], 'updatedAt' => ['updated_at', 'getUpdatedAt', 'setUpdatedAt']];
     }
 }

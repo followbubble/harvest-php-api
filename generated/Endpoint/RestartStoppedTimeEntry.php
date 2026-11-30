@@ -31,7 +31,7 @@ class RestartStoppedTimeEntry extends \JoliCode\Harvest\Api\Runtime\Client\BaseE
 
     public function getUri(): string
     {
-        return str_replace(['{timeEntryId}'], [$this->timeEntryId], '/time_entries/{timeEntryId}/restart');
+        return str_replace(['{timeEntryId}'], [rawurlencode($this->timeEntryId)], '/time_entries/{timeEntryId}/restart');
     }
 
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
@@ -56,10 +56,10 @@ class RestartStoppedTimeEntry extends \JoliCode\Harvest\Api\Runtime\Client\BaseE
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if ((null === $contentType) === false && (200 === $status && false !== mb_strpos(strtolower($contentType), 'application/json'))) {
+        if ((null === $contentType) === false && (200 === $status && false !== stripos(strtolower($contentType), 'application/json'))) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\TimeEntry', 'json');
         }
-        if (false !== mb_strpos(strtolower($contentType), 'application/json')) {
+        if (false !== stripos(strtolower($contentType), 'application/json')) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Error', 'json');
         }
     }

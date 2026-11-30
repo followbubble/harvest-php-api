@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class Estimate extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class Estimate implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -625,5 +629,10 @@ class Estimate extends \ArrayObject
         $this->updatedAt = $updatedAt;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'client' => ['client', 'getClient', 'setClient'], 'lineItems' => ['line_items', 'getLineItems', 'setLineItems'], 'creator' => ['creator', 'getCreator', 'setCreator'], 'clientKey' => ['client_key', 'getClientKey', 'setClientKey'], 'number' => ['number', 'getNumber', 'setNumber'], 'purchaseOrder' => ['purchase_order', 'getPurchaseOrder', 'setPurchaseOrder'], 'amount' => ['amount', 'getAmount', 'setAmount'], 'tax' => ['tax', 'getTax', 'setTax'], 'taxAmount' => ['tax_amount', 'getTaxAmount', 'setTaxAmount'], 'tax2' => ['tax2', 'getTax2', 'setTax2'], 'tax2Amount' => ['tax2_amount', 'getTax2Amount', 'setTax2Amount'], 'discount' => ['discount', 'getDiscount', 'setDiscount'], 'discountAmount' => ['discount_amount', 'getDiscountAmount', 'setDiscountAmount'], 'subject' => ['subject', 'getSubject', 'setSubject'], 'notes' => ['notes', 'getNotes', 'setNotes'], 'currency' => ['currency', 'getCurrency', 'setCurrency'], 'state' => ['state', 'getState', 'setState'], 'issueDate' => ['issue_date', 'getIssueDate', 'setIssueDate'], 'sentAt' => ['sent_at', 'getSentAt', 'setSentAt'], 'acceptedAt' => ['accepted_at', 'getAcceptedAt', 'setAcceptedAt'], 'declinedAt' => ['declined_at', 'getDeclinedAt', 'setDeclinedAt'], 'createdAt' => ['created_at', 'getCreatedAt', 'setCreatedAt'], 'updatedAt' => ['updated_at', 'getUpdatedAt', 'setUpdatedAt']];
     }
 }

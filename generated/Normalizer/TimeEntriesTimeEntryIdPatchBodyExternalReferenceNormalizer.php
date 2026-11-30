@@ -55,24 +55,28 @@ class TimeEntriesTimeEntryIdPatchBodyExternalReferenceNormalizer implements Deno
             unset($data['id']);
         } elseif (\array_key_exists('id', $data) && null === $data['id']) {
             $object->setId(null);
+            unset($data['id']);
         }
         if (\array_key_exists('group_id', $data) && null !== $data['group_id']) {
             $object->setGroupId($data['group_id']);
             unset($data['group_id']);
         } elseif (\array_key_exists('group_id', $data) && null === $data['group_id']) {
             $object->setGroupId(null);
+            unset($data['group_id']);
         }
         if (\array_key_exists('account_id', $data) && null !== $data['account_id']) {
             $object->setAccountId($data['account_id']);
             unset($data['account_id']);
         } elseif (\array_key_exists('account_id', $data) && null === $data['account_id']) {
             $object->setAccountId(null);
+            unset($data['account_id']);
         }
         if (\array_key_exists('permalink', $data) && null !== $data['permalink']) {
             $object->setPermalink($data['permalink']);
             unset($data['permalink']);
         } elseif (\array_key_exists('permalink', $data) && null === $data['permalink']) {
             $object->setPermalink(null);
+            unset($data['permalink']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -86,19 +90,19 @@ class TimeEntriesTimeEntryIdPatchBodyExternalReferenceNormalizer implements Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('id')) {
+        if ($data->isInitialized('id') && null !== $data->getId()) {
             $dataArray['id'] = $data->getId();
         }
-        if ($data->isInitialized('groupId')) {
+        if ($data->isInitialized('groupId') && null !== $data->getGroupId()) {
             $dataArray['group_id'] = $data->getGroupId();
         }
-        if ($data->isInitialized('accountId')) {
+        if ($data->isInitialized('accountId') && null !== $data->getAccountId()) {
             $dataArray['account_id'] = $data->getAccountId();
         }
-        if ($data->isInitialized('permalink')) {
+        if ($data->isInitialized('permalink') && null !== $data->getPermalink()) {
             $dataArray['permalink'] = $data->getPermalink();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

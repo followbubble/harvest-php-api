@@ -55,54 +55,63 @@ class ContactsPostBodyNormalizer implements DenormalizerInterface, NormalizerInt
             unset($data['client_id']);
         } elseif (\array_key_exists('client_id', $data) && null === $data['client_id']) {
             $object->setClientId(null);
+            unset($data['client_id']);
         }
         if (\array_key_exists('title', $data) && null !== $data['title']) {
             $object->setTitle($data['title']);
             unset($data['title']);
         } elseif (\array_key_exists('title', $data) && null === $data['title']) {
             $object->setTitle(null);
+            unset($data['title']);
         }
         if (\array_key_exists('first_name', $data) && null !== $data['first_name']) {
             $object->setFirstName($data['first_name']);
             unset($data['first_name']);
         } elseif (\array_key_exists('first_name', $data) && null === $data['first_name']) {
             $object->setFirstName(null);
+            unset($data['first_name']);
         }
         if (\array_key_exists('last_name', $data) && null !== $data['last_name']) {
             $object->setLastName($data['last_name']);
             unset($data['last_name']);
         } elseif (\array_key_exists('last_name', $data) && null === $data['last_name']) {
             $object->setLastName(null);
+            unset($data['last_name']);
         }
         if (\array_key_exists('email', $data) && null !== $data['email']) {
             $object->setEmail($data['email']);
             unset($data['email']);
         } elseif (\array_key_exists('email', $data) && null === $data['email']) {
             $object->setEmail(null);
+            unset($data['email']);
         }
         if (\array_key_exists('phone_office', $data) && null !== $data['phone_office']) {
             $object->setPhoneOffice($data['phone_office']);
             unset($data['phone_office']);
         } elseif (\array_key_exists('phone_office', $data) && null === $data['phone_office']) {
             $object->setPhoneOffice(null);
+            unset($data['phone_office']);
         }
         if (\array_key_exists('phone_mobile', $data) && null !== $data['phone_mobile']) {
             $object->setPhoneMobile($data['phone_mobile']);
             unset($data['phone_mobile']);
         } elseif (\array_key_exists('phone_mobile', $data) && null === $data['phone_mobile']) {
             $object->setPhoneMobile(null);
+            unset($data['phone_mobile']);
         }
         if (\array_key_exists('fax', $data) && null !== $data['fax']) {
             $object->setFax($data['fax']);
             unset($data['fax']);
         } elseif (\array_key_exists('fax', $data) && null === $data['fax']) {
             $object->setFax(null);
+            unset($data['fax']);
         }
         if (\array_key_exists('invoice_recipient_status', $data) && null !== $data['invoice_recipient_status']) {
             $object->setInvoiceRecipientStatus($data['invoice_recipient_status']);
             unset($data['invoice_recipient_status']);
         } elseif (\array_key_exists('invoice_recipient_status', $data) && null === $data['invoice_recipient_status']) {
             $object->setInvoiceRecipientStatus(null);
+            unset($data['invoice_recipient_status']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -117,29 +126,29 @@ class ContactsPostBodyNormalizer implements DenormalizerInterface, NormalizerInt
     {
         $dataArray = [];
         $dataArray['client_id'] = $data->getClientId();
-        if ($data->isInitialized('title')) {
+        if ($data->isInitialized('title') && null !== $data->getTitle()) {
             $dataArray['title'] = $data->getTitle();
         }
         $dataArray['first_name'] = $data->getFirstName();
-        if ($data->isInitialized('lastName')) {
+        if ($data->isInitialized('lastName') && null !== $data->getLastName()) {
             $dataArray['last_name'] = $data->getLastName();
         }
-        if ($data->isInitialized('email')) {
+        if ($data->isInitialized('email') && null !== $data->getEmail()) {
             $dataArray['email'] = $data->getEmail();
         }
-        if ($data->isInitialized('phoneOffice')) {
+        if ($data->isInitialized('phoneOffice') && null !== $data->getPhoneOffice()) {
             $dataArray['phone_office'] = $data->getPhoneOffice();
         }
-        if ($data->isInitialized('phoneMobile')) {
+        if ($data->isInitialized('phoneMobile') && null !== $data->getPhoneMobile()) {
             $dataArray['phone_mobile'] = $data->getPhoneMobile();
         }
-        if ($data->isInitialized('fax')) {
+        if ($data->isInitialized('fax') && null !== $data->getFax()) {
             $dataArray['fax'] = $data->getFax();
         }
-        if ($data->isInitialized('invoiceRecipientStatus')) {
+        if ($data->isInitialized('invoiceRecipientStatus') && null !== $data->getInvoiceRecipientStatus()) {
             $dataArray['invoice_recipient_status'] = $data->getInvoiceRecipientStatus();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

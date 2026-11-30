@@ -31,7 +31,7 @@ class DeleteExpense extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndpoint im
 
     public function getUri(): string
     {
-        return str_replace(['{expenseId}'], [$this->expenseId], '/expenses/{expenseId}');
+        return str_replace(['{expenseId}'], [rawurlencode($this->expenseId)], '/expenses/{expenseId}');
     }
 
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
@@ -59,7 +59,7 @@ class DeleteExpense extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndpoint im
         if (200 === $status) {
             return null;
         }
-        if (false !== mb_strpos(strtolower($contentType), 'application/json')) {
+        if (false !== stripos(strtolower($contentType), 'application/json')) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Error', 'json');
         }
     }

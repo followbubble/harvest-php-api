@@ -33,7 +33,7 @@ class DeleteProject extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndpoint im
 
     public function getUri(): string
     {
-        return str_replace(['{projectId}'], [$this->projectId], '/projects/{projectId}');
+        return str_replace(['{projectId}'], [rawurlencode($this->projectId)], '/projects/{projectId}');
     }
 
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
@@ -61,7 +61,7 @@ class DeleteProject extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndpoint im
         if (200 === $status) {
             return null;
         }
-        if (false !== mb_strpos(strtolower($contentType), 'application/json')) {
+        if (false !== stripos(strtolower($contentType), 'application/json')) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Error', 'json');
         }
     }

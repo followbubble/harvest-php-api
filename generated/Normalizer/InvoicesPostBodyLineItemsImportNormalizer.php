@@ -84,12 +84,12 @@ class InvoicesPostBodyLineItemsImportNormalizer implements DenormalizerInterface
         }
         $dataArray['project_ids'] = $values;
         if ($data->isInitialized('time') && null !== $data->getTime()) {
-            $dataArray['time'] = $this->normalizer->normalize($data->getTime(), 'json', $context);
+            $dataArray['time'] = null === $data->getTime() ? null : new \JoliCode\Harvest\Api\Runtime\JsonObject($this->normalizer->normalize($data->getTime(), 'json', $context));
         }
         if ($data->isInitialized('expenses') && null !== $data->getExpenses()) {
-            $dataArray['expenses'] = $this->normalizer->normalize($data->getExpenses(), 'json', $context);
+            $dataArray['expenses'] = null === $data->getExpenses() ? null : new \JoliCode\Harvest\Api\Runtime\JsonObject($this->normalizer->normalize($data->getExpenses(), 'json', $context));
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

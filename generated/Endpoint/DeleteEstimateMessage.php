@@ -33,7 +33,7 @@ class DeleteEstimateMessage extends \JoliCode\Harvest\Api\Runtime\Client\BaseEnd
 
     public function getUri(): string
     {
-        return str_replace(['{estimateId}', '{messageId}'], [$this->estimateId, $this->messageId], '/estimates/{estimateId}/messages/{messageId}');
+        return str_replace(['{estimateId}', '{messageId}'], [rawurlencode($this->estimateId), rawurlencode($this->messageId)], '/estimates/{estimateId}/messages/{messageId}');
     }
 
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
@@ -61,7 +61,7 @@ class DeleteEstimateMessage extends \JoliCode\Harvest\Api\Runtime\Client\BaseEnd
         if (200 === $status) {
             return null;
         }
-        if (false !== mb_strpos(strtolower($contentType), 'application/json')) {
+        if (false !== stripos(strtolower($contentType), 'application/json')) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Error', 'json');
         }
     }

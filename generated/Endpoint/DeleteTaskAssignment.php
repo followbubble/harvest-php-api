@@ -33,7 +33,7 @@ class DeleteTaskAssignment extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndp
 
     public function getUri(): string
     {
-        return str_replace(['{projectId}', '{taskAssignmentId}'], [$this->projectId, $this->taskAssignmentId], '/projects/{projectId}/task_assignments/{taskAssignmentId}');
+        return str_replace(['{projectId}', '{taskAssignmentId}'], [rawurlencode($this->projectId), rawurlencode($this->taskAssignmentId)], '/projects/{projectId}/task_assignments/{taskAssignmentId}');
     }
 
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
@@ -61,7 +61,7 @@ class DeleteTaskAssignment extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndp
         if (200 === $status) {
             return null;
         }
-        if (false !== mb_strpos(strtolower($contentType), 'application/json')) {
+        if (false !== stripos(strtolower($contentType), 'application/json')) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Error', 'json');
         }
     }

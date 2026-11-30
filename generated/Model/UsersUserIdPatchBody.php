@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class UsersUserIdPatchBody extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class UsersUserIdPatchBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -279,5 +283,10 @@ class UsersUserIdPatchBody extends \ArrayObject
         $this->accessRoles = $accessRoles;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['firstName' => ['first_name', 'getFirstName', 'setFirstName'], 'lastName' => ['last_name', 'getLastName', 'setLastName'], 'email' => ['email', 'getEmail', 'setEmail'], 'timezone' => ['timezone', 'getTimezone', 'setTimezone'], 'hasAccessToAllFutureProjects' => ['has_access_to_all_future_projects', 'getHasAccessToAllFutureProjects', 'setHasAccessToAllFutureProjects'], 'isContractor' => ['is_contractor', 'getIsContractor', 'setIsContractor'], 'isActive' => ['is_active', 'getIsActive', 'setIsActive'], 'weeklyCapacity' => ['weekly_capacity', 'getWeeklyCapacity', 'setWeeklyCapacity'], 'roles' => ['roles', 'getRoles', 'setRoles'], 'accessRoles' => ['access_roles', 'getAccessRoles', 'setAccessRoles']];
     }
 }

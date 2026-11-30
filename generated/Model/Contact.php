@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class Contact extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class Contact implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -321,5 +325,10 @@ class Contact extends \ArrayObject
         $this->updatedAt = $updatedAt;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'client' => ['client', 'getClient', 'setClient'], 'title' => ['title', 'getTitle', 'setTitle'], 'firstName' => ['first_name', 'getFirstName', 'setFirstName'], 'lastName' => ['last_name', 'getLastName', 'setLastName'], 'email' => ['email', 'getEmail', 'setEmail'], 'phoneOffice' => ['phone_office', 'getPhoneOffice', 'setPhoneOffice'], 'phoneMobile' => ['phone_mobile', 'getPhoneMobile', 'setPhoneMobile'], 'fax' => ['fax', 'getFax', 'setFax'], 'invoiceRecipientStatus' => ['invoice_recipient_status', 'getInvoiceRecipientStatus', 'setInvoiceRecipientStatus'], 'createdAt' => ['created_at', 'getCreatedAt', 'setCreatedAt'], 'updatedAt' => ['updated_at', 'getUpdatedAt', 'setUpdatedAt']];
     }
 }

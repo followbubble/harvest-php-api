@@ -55,6 +55,7 @@ class EstimateItemCategoriesPostBodyNormalizer implements DenormalizerInterface,
             unset($data['name']);
         } elseif (\array_key_exists('name', $data) && null === $data['name']) {
             $object->setName(null);
+            unset($data['name']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -69,7 +70,7 @@ class EstimateItemCategoriesPostBodyNormalizer implements DenormalizerInterface,
     {
         $dataArray = [];
         $dataArray['name'] = $data->getName();
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -58,11 +58,19 @@ class InvoicesPostBodyLineItemsImportExpensesNormalizer implements DenormalizerI
             unset($data['summary_type']);
         }
         if (\array_key_exists('from', $data)) {
-            $object->setFrom(\DateTime::createFromFormat('Y-m-d', $data['from'])->setTime(0, 0, 0));
+            $date = \DateTime::createFromFormat('Y-m-d', $data['from']);
+            if (false === $date) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['from'], 'Y-m-d');
+            }
+            $object->setFrom($date->setTime(0, 0, 0));
             unset($data['from']);
         }
         if (\array_key_exists('to', $data)) {
-            $object->setTo(\DateTime::createFromFormat('Y-m-d', $data['to'])->setTime(0, 0, 0));
+            $date_1 = \DateTime::createFromFormat('Y-m-d', $data['to']);
+            if (false === $date_1) {
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['to'], 'Y-m-d');
+            }
+            $object->setTo($date_1->setTime(0, 0, 0));
             unset($data['to']);
         }
         if (\array_key_exists('attach_receipt', $data)) {
@@ -91,7 +99,7 @@ class InvoicesPostBodyLineItemsImportExpensesNormalizer implements DenormalizerI
         if ($data->isInitialized('attachReceipt') && null !== $data->getAttachReceipt()) {
             $dataArray['attach_receipt'] = $data->getAttachReceipt();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class TimeEntries extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class TimeEntries implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -163,5 +167,10 @@ class TimeEntries extends \ArrayObject
         $this->links = $links;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['timeEntries' => ['time_entries', 'getTimeEntries', 'setTimeEntries'], 'perPage' => ['per_page', 'getPerPage', 'setPerPage'], 'totalPages' => ['total_pages', 'getTotalPages', 'setTotalPages'], 'totalEntries' => ['total_entries', 'getTotalEntries', 'setTotalEntries'], 'nextPage' => ['next_page', 'getNextPage', 'setNextPage'], 'previousPage' => ['previous_page', 'getPreviousPage', 'setPreviousPage'], 'page' => ['page', 'getPage', 'setPage'], 'links' => ['links', 'getLinks', 'setLinks']];
     }
 }

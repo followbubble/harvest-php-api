@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class TimeEntriesPostBody extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class TimeEntriesPostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -246,5 +250,10 @@ class TimeEntriesPostBody extends \ArrayObject
         $this->hours = $hours;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['userId' => ['user_id', 'getUserId', 'setUserId'], 'projectId' => ['project_id', 'getProjectId', 'setProjectId'], 'taskId' => ['task_id', 'getTaskId', 'setTaskId'], 'spentDate' => ['spent_date', 'getSpentDate', 'setSpentDate'], 'startedTime' => ['started_time', 'getStartedTime', 'setStartedTime'], 'endedTime' => ['ended_time', 'getEndedTime', 'setEndedTime'], 'notes' => ['notes', 'getNotes', 'setNotes'], 'externalReference' => ['external_reference', 'getExternalReference', 'setExternalReference'], 'hours' => ['hours', 'getHours', 'setHours']];
     }
 }

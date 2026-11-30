@@ -70,36 +70,42 @@ class ProjectsProjectIdUserAssignmentsPostBodyNormalizer implements Denormalizer
             unset($data['user_id']);
         } elseif (\array_key_exists('user_id', $data) && null === $data['user_id']) {
             $object->setUserId(null);
+            unset($data['user_id']);
         }
         if (\array_key_exists('is_active', $data) && null !== $data['is_active']) {
             $object->setIsActive($data['is_active']);
             unset($data['is_active']);
         } elseif (\array_key_exists('is_active', $data) && null === $data['is_active']) {
             $object->setIsActive(null);
+            unset($data['is_active']);
         }
         if (\array_key_exists('is_project_manager', $data) && null !== $data['is_project_manager']) {
             $object->setIsProjectManager($data['is_project_manager']);
             unset($data['is_project_manager']);
         } elseif (\array_key_exists('is_project_manager', $data) && null === $data['is_project_manager']) {
             $object->setIsProjectManager(null);
+            unset($data['is_project_manager']);
         }
         if (\array_key_exists('use_default_rates', $data) && null !== $data['use_default_rates']) {
             $object->setUseDefaultRates($data['use_default_rates']);
             unset($data['use_default_rates']);
         } elseif (\array_key_exists('use_default_rates', $data) && null === $data['use_default_rates']) {
             $object->setUseDefaultRates(null);
+            unset($data['use_default_rates']);
         }
         if (\array_key_exists('hourly_rate', $data) && null !== $data['hourly_rate']) {
             $object->setHourlyRate($data['hourly_rate']);
             unset($data['hourly_rate']);
         } elseif (\array_key_exists('hourly_rate', $data) && null === $data['hourly_rate']) {
             $object->setHourlyRate(null);
+            unset($data['hourly_rate']);
         }
         if (\array_key_exists('budget', $data) && null !== $data['budget']) {
             $object->setBudget($data['budget']);
             unset($data['budget']);
         } elseif (\array_key_exists('budget', $data) && null === $data['budget']) {
             $object->setBudget(null);
+            unset($data['budget']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -114,22 +120,22 @@ class ProjectsProjectIdUserAssignmentsPostBodyNormalizer implements Denormalizer
     {
         $dataArray = [];
         $dataArray['user_id'] = $data->getUserId();
-        if ($data->isInitialized('isActive')) {
+        if ($data->isInitialized('isActive') && null !== $data->getIsActive()) {
             $dataArray['is_active'] = $data->getIsActive();
         }
-        if ($data->isInitialized('isProjectManager')) {
+        if ($data->isInitialized('isProjectManager') && null !== $data->getIsProjectManager()) {
             $dataArray['is_project_manager'] = $data->getIsProjectManager();
         }
-        if ($data->isInitialized('useDefaultRates')) {
+        if ($data->isInitialized('useDefaultRates') && null !== $data->getUseDefaultRates()) {
             $dataArray['use_default_rates'] = $data->getUseDefaultRates();
         }
-        if ($data->isInitialized('hourlyRate')) {
+        if ($data->isInitialized('hourlyRate') && null !== $data->getHourlyRate()) {
             $dataArray['hourly_rate'] = $data->getHourlyRate();
         }
-        if ($data->isInitialized('budget')) {
+        if ($data->isInitialized('budget') && null !== $data->getBudget()) {
             $dataArray['budget'] = $data->getBudget();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

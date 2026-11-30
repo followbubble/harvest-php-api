@@ -109,7 +109,7 @@ class EstimatesPostBodyLineItemsItemNormalizer implements DenormalizerInterface,
         if ($data->isInitialized('taxed2') && null !== $data->getTaxed2()) {
             $dataArray['taxed2'] = $data->getTaxed2();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

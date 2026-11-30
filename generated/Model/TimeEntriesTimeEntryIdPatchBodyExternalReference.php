@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class TimeEntriesTimeEntryIdPatchBodyExternalReference extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class TimeEntriesTimeEntryIdPatchBodyExternalReference implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -89,5 +93,10 @@ class TimeEntriesTimeEntryIdPatchBodyExternalReference extends \ArrayObject
         $this->permalink = $permalink;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'groupId' => ['group_id', 'getGroupId', 'setGroupId'], 'accountId' => ['account_id', 'getAccountId', 'setAccountId'], 'permalink' => ['permalink', 'getPermalink', 'setPermalink']];
     }
 }

@@ -64,72 +64,84 @@ class ExpenseReportsResultNormalizer implements DenormalizerInterface, Normalize
             unset($data['client_id']);
         } elseif (\array_key_exists('client_id', $data) && null === $data['client_id']) {
             $object->setClientId(null);
+            unset($data['client_id']);
         }
         if (\array_key_exists('client_name', $data) && null !== $data['client_name']) {
             $object->setClientName($data['client_name']);
             unset($data['client_name']);
         } elseif (\array_key_exists('client_name', $data) && null === $data['client_name']) {
             $object->setClientName(null);
+            unset($data['client_name']);
         }
         if (\array_key_exists('project_id', $data) && null !== $data['project_id']) {
             $object->setProjectId($data['project_id']);
             unset($data['project_id']);
         } elseif (\array_key_exists('project_id', $data) && null === $data['project_id']) {
             $object->setProjectId(null);
+            unset($data['project_id']);
         }
         if (\array_key_exists('project_name', $data) && null !== $data['project_name']) {
             $object->setProjectName($data['project_name']);
             unset($data['project_name']);
         } elseif (\array_key_exists('project_name', $data) && null === $data['project_name']) {
             $object->setProjectName(null);
+            unset($data['project_name']);
         }
         if (\array_key_exists('expense_category_id', $data) && null !== $data['expense_category_id']) {
             $object->setExpenseCategoryId($data['expense_category_id']);
             unset($data['expense_category_id']);
         } elseif (\array_key_exists('expense_category_id', $data) && null === $data['expense_category_id']) {
             $object->setExpenseCategoryId(null);
+            unset($data['expense_category_id']);
         }
         if (\array_key_exists('expense_category_name', $data) && null !== $data['expense_category_name']) {
             $object->setExpenseCategoryName($data['expense_category_name']);
             unset($data['expense_category_name']);
         } elseif (\array_key_exists('expense_category_name', $data) && null === $data['expense_category_name']) {
             $object->setExpenseCategoryName(null);
+            unset($data['expense_category_name']);
         }
         if (\array_key_exists('user_id', $data) && null !== $data['user_id']) {
             $object->setUserId($data['user_id']);
             unset($data['user_id']);
         } elseif (\array_key_exists('user_id', $data) && null === $data['user_id']) {
             $object->setUserId(null);
+            unset($data['user_id']);
         }
         if (\array_key_exists('user_name', $data) && null !== $data['user_name']) {
             $object->setUserName($data['user_name']);
             unset($data['user_name']);
         } elseif (\array_key_exists('user_name', $data) && null === $data['user_name']) {
             $object->setUserName(null);
+            unset($data['user_name']);
         }
         if (\array_key_exists('is_contractor', $data) && null !== $data['is_contractor']) {
             $object->setIsContractor($data['is_contractor']);
             unset($data['is_contractor']);
         } elseif (\array_key_exists('is_contractor', $data) && null === $data['is_contractor']) {
             $object->setIsContractor(null);
+            unset($data['is_contractor']);
         }
         if (\array_key_exists('total_amount', $data) && null !== $data['total_amount']) {
             $object->setTotalAmount($data['total_amount']);
             unset($data['total_amount']);
         } elseif (\array_key_exists('total_amount', $data) && null === $data['total_amount']) {
             $object->setTotalAmount(null);
+            unset($data['total_amount']);
         }
         if (\array_key_exists('billable_amount', $data) && null !== $data['billable_amount']) {
             $object->setBillableAmount($data['billable_amount']);
             unset($data['billable_amount']);
         } elseif (\array_key_exists('billable_amount', $data) && null === $data['billable_amount']) {
             $object->setBillableAmount(null);
+            unset($data['billable_amount']);
         }
         if (\array_key_exists('currency', $data) && null !== $data['currency']) {
             $object->setCurrency($data['currency']);
             unset($data['currency']);
         } elseif (\array_key_exists('currency', $data) && null === $data['currency']) {
             $object->setCurrency(null);
+            unset($data['currency']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -143,43 +155,43 @@ class ExpenseReportsResultNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('clientId')) {
+        if ($data->isInitialized('clientId') && null !== $data->getClientId()) {
             $dataArray['client_id'] = $data->getClientId();
         }
-        if ($data->isInitialized('clientName')) {
+        if ($data->isInitialized('clientName') && null !== $data->getClientName()) {
             $dataArray['client_name'] = $data->getClientName();
         }
-        if ($data->isInitialized('projectId')) {
+        if ($data->isInitialized('projectId') && null !== $data->getProjectId()) {
             $dataArray['project_id'] = $data->getProjectId();
         }
-        if ($data->isInitialized('projectName')) {
+        if ($data->isInitialized('projectName') && null !== $data->getProjectName()) {
             $dataArray['project_name'] = $data->getProjectName();
         }
-        if ($data->isInitialized('expenseCategoryId')) {
+        if ($data->isInitialized('expenseCategoryId') && null !== $data->getExpenseCategoryId()) {
             $dataArray['expense_category_id'] = $data->getExpenseCategoryId();
         }
-        if ($data->isInitialized('expenseCategoryName')) {
+        if ($data->isInitialized('expenseCategoryName') && null !== $data->getExpenseCategoryName()) {
             $dataArray['expense_category_name'] = $data->getExpenseCategoryName();
         }
-        if ($data->isInitialized('userId')) {
+        if ($data->isInitialized('userId') && null !== $data->getUserId()) {
             $dataArray['user_id'] = $data->getUserId();
         }
-        if ($data->isInitialized('userName')) {
+        if ($data->isInitialized('userName') && null !== $data->getUserName()) {
             $dataArray['user_name'] = $data->getUserName();
         }
-        if ($data->isInitialized('isContractor')) {
+        if ($data->isInitialized('isContractor') && null !== $data->getIsContractor()) {
             $dataArray['is_contractor'] = $data->getIsContractor();
         }
-        if ($data->isInitialized('totalAmount')) {
+        if ($data->isInitialized('totalAmount') && null !== $data->getTotalAmount()) {
             $dataArray['total_amount'] = $data->getTotalAmount();
         }
-        if ($data->isInitialized('billableAmount')) {
+        if ($data->isInitialized('billableAmount') && null !== $data->getBillableAmount()) {
             $dataArray['billable_amount'] = $data->getBillableAmount();
         }
-        if ($data->isInitialized('currency')) {
+        if ($data->isInitialized('currency') && null !== $data->getCurrency()) {
             $dataArray['currency'] = $data->getCurrency();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

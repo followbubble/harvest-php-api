@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class ExpenseCategoriesExpenseCategoryIdPatchBody extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class ExpenseCategoriesExpenseCategoryIdPatchBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -121,5 +125,10 @@ class ExpenseCategoriesExpenseCategoryIdPatchBody extends \ArrayObject
         $this->isActive = $isActive;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['name' => ['name', 'getName', 'setName'], 'unitName' => ['unit_name', 'getUnitName', 'setUnitName'], 'unitPrice' => ['unit_price', 'getUnitPrice', 'setUnitPrice'], 'isActive' => ['is_active', 'getIsActive', 'setIsActive']];
     }
 }

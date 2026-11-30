@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class Invoice extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class Invoice implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -879,5 +883,10 @@ class Invoice extends \ArrayObject
         $this->updatedAt = $updatedAt;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'client' => ['client', 'getClient', 'setClient'], 'lineItems' => ['line_items', 'getLineItems', 'setLineItems'], 'estimate' => ['estimate', 'getEstimate', 'setEstimate'], 'retainer' => ['retainer', 'getRetainer', 'setRetainer'], 'creator' => ['creator', 'getCreator', 'setCreator'], 'clientKey' => ['client_key', 'getClientKey', 'setClientKey'], 'number' => ['number', 'getNumber', 'setNumber'], 'purchaseOrder' => ['purchase_order', 'getPurchaseOrder', 'setPurchaseOrder'], 'amount' => ['amount', 'getAmount', 'setAmount'], 'dueAmount' => ['due_amount', 'getDueAmount', 'setDueAmount'], 'tax' => ['tax', 'getTax', 'setTax'], 'taxAmount' => ['tax_amount', 'getTaxAmount', 'setTaxAmount'], 'tax2' => ['tax2', 'getTax2', 'setTax2'], 'tax2Amount' => ['tax2_amount', 'getTax2Amount', 'setTax2Amount'], 'discount' => ['discount', 'getDiscount', 'setDiscount'], 'discountAmount' => ['discount_amount', 'getDiscountAmount', 'setDiscountAmount'], 'subject' => ['subject', 'getSubject', 'setSubject'], 'notes' => ['notes', 'getNotes', 'setNotes'], 'currency' => ['currency', 'getCurrency', 'setCurrency'], 'state' => ['state', 'getState', 'setState'], 'periodStart' => ['period_start', 'getPeriodStart', 'setPeriodStart'], 'periodEnd' => ['period_end', 'getPeriodEnd', 'setPeriodEnd'], 'issueDate' => ['issue_date', 'getIssueDate', 'setIssueDate'], 'dueDate' => ['due_date', 'getDueDate', 'setDueDate'], 'paymentTerm' => ['payment_term', 'getPaymentTerm', 'setPaymentTerm'], 'paymentOptions' => ['payment_options', 'getPaymentOptions', 'setPaymentOptions'], 'sentAt' => ['sent_at', 'getSentAt', 'setSentAt'], 'paidAt' => ['paid_at', 'getPaidAt', 'setPaidAt'], 'paidDate' => ['paid_date', 'getPaidDate', 'setPaidDate'], 'closedAt' => ['closed_at', 'getClosedAt', 'setClosedAt'], 'recurringInvoiceId' => ['recurring_invoice_id', 'getRecurringInvoiceId', 'setRecurringInvoiceId'], 'createdAt' => ['created_at', 'getCreatedAt', 'setCreatedAt'], 'updatedAt' => ['updated_at', 'getUpdatedAt', 'setUpdatedAt']];
     }
 }

@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class ExpensesExpenseIdPatchBody extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class ExpensesExpenseIdPatchBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -246,5 +250,10 @@ class ExpensesExpenseIdPatchBody extends \ArrayObject
         $this->deleteReceipt = $deleteReceipt;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['projectId' => ['project_id', 'getProjectId', 'setProjectId'], 'expenseCategoryId' => ['expense_category_id', 'getExpenseCategoryId', 'setExpenseCategoryId'], 'spentDate' => ['spent_date', 'getSpentDate', 'setSpentDate'], 'units' => ['units', 'getUnits', 'setUnits'], 'totalCost' => ['total_cost', 'getTotalCost', 'setTotalCost'], 'notes' => ['notes', 'getNotes', 'setNotes'], 'billable' => ['billable', 'getBillable', 'setBillable'], 'receipt' => ['receipt', 'getReceipt', 'setReceipt'], 'deleteReceipt' => ['delete_receipt', 'getDeleteReceipt', 'setDeleteReceipt']];
     }
 }

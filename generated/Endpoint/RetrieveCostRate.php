@@ -33,7 +33,7 @@ class RetrieveCostRate extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndpoint
 
     public function getUri(): string
     {
-        return str_replace(['{userId}', '{costRateId}'], [$this->userId, $this->costRateId], '/users/{userId}/cost_rates/{costRateId}');
+        return str_replace(['{userId}', '{costRateId}'], [rawurlencode($this->userId), rawurlencode($this->costRateId)], '/users/{userId}/cost_rates/{costRateId}');
     }
 
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
@@ -58,10 +58,10 @@ class RetrieveCostRate extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndpoint
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if ((null === $contentType) === false && (200 === $status && false !== mb_strpos(strtolower($contentType), 'application/json'))) {
+        if ((null === $contentType) === false && (200 === $status && false !== stripos(strtolower($contentType), 'application/json'))) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\CostRate', 'json');
         }
-        if (false !== mb_strpos(strtolower($contentType), 'application/json')) {
+        if (false !== stripos(strtolower($contentType), 'application/json')) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Error', 'json');
         }
     }

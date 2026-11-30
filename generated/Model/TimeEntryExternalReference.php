@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class TimeEntryExternalReference extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class TimeEntryExternalReference implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -123,5 +127,10 @@ class TimeEntryExternalReference extends \ArrayObject
         $this->serviceIconUrl = $serviceIconUrl;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'groupId' => ['group_id', 'getGroupId', 'setGroupId'], 'accountId' => ['account_id', 'getAccountId', 'setAccountId'], 'permalink' => ['permalink', 'getPermalink', 'setPermalink'], 'service' => ['service', 'getService', 'setService'], 'serviceIconUrl' => ['service_icon_url', 'getServiceIconUrl', 'setServiceIconUrl']];
     }
 }

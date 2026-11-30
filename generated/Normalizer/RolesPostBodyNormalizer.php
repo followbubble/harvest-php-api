@@ -55,6 +55,7 @@ class RolesPostBodyNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['name']);
         } elseif (\array_key_exists('name', $data) && null === $data['name']) {
             $object->setName(null);
+            unset($data['name']);
         }
         if (\array_key_exists('user_ids', $data) && null !== $data['user_ids']) {
             $values = [];
@@ -65,6 +66,7 @@ class RolesPostBodyNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['user_ids']);
         } elseif (\array_key_exists('user_ids', $data) && null === $data['user_ids']) {
             $object->setUserIds(null);
+            unset($data['user_ids']);
         }
         foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
@@ -79,14 +81,14 @@ class RolesPostBodyNormalizer implements DenormalizerInterface, NormalizerInterf
     {
         $dataArray = [];
         $dataArray['name'] = $data->getName();
-        if ($data->isInitialized('userIds')) {
+        if ($data->isInitialized('userIds') && null !== $data->getUserIds()) {
             $values = [];
             foreach ($data->getUserIds() as $value) {
                 $values[] = $value;
             }
             $dataArray['user_ids'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

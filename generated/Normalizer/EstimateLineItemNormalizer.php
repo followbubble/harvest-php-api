@@ -70,48 +70,56 @@ class EstimateLineItemNormalizer implements DenormalizerInterface, NormalizerInt
             unset($data['id']);
         } elseif (\array_key_exists('id', $data) && null === $data['id']) {
             $object->setId(null);
+            unset($data['id']);
         }
         if (\array_key_exists('kind', $data) && null !== $data['kind']) {
             $object->setKind($data['kind']);
             unset($data['kind']);
         } elseif (\array_key_exists('kind', $data) && null === $data['kind']) {
             $object->setKind(null);
+            unset($data['kind']);
         }
         if (\array_key_exists('description', $data) && null !== $data['description']) {
             $object->setDescription($data['description']);
             unset($data['description']);
         } elseif (\array_key_exists('description', $data) && null === $data['description']) {
             $object->setDescription(null);
+            unset($data['description']);
         }
         if (\array_key_exists('quantity', $data) && null !== $data['quantity']) {
             $object->setQuantity($data['quantity']);
             unset($data['quantity']);
         } elseif (\array_key_exists('quantity', $data) && null === $data['quantity']) {
             $object->setQuantity(null);
+            unset($data['quantity']);
         }
         if (\array_key_exists('unit_price', $data) && null !== $data['unit_price']) {
             $object->setUnitPrice($data['unit_price']);
             unset($data['unit_price']);
         } elseif (\array_key_exists('unit_price', $data) && null === $data['unit_price']) {
             $object->setUnitPrice(null);
+            unset($data['unit_price']);
         }
         if (\array_key_exists('amount', $data) && null !== $data['amount']) {
             $object->setAmount($data['amount']);
             unset($data['amount']);
         } elseif (\array_key_exists('amount', $data) && null === $data['amount']) {
             $object->setAmount(null);
+            unset($data['amount']);
         }
         if (\array_key_exists('taxed', $data) && null !== $data['taxed']) {
             $object->setTaxed($data['taxed']);
             unset($data['taxed']);
         } elseif (\array_key_exists('taxed', $data) && null === $data['taxed']) {
             $object->setTaxed(null);
+            unset($data['taxed']);
         }
         if (\array_key_exists('taxed2', $data) && null !== $data['taxed2']) {
             $object->setTaxed2($data['taxed2']);
             unset($data['taxed2']);
         } elseif (\array_key_exists('taxed2', $data) && null === $data['taxed2']) {
             $object->setTaxed2(null);
+            unset($data['taxed2']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -125,31 +133,31 @@ class EstimateLineItemNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('id')) {
+        if ($data->isInitialized('id') && null !== $data->getId()) {
             $dataArray['id'] = $data->getId();
         }
-        if ($data->isInitialized('kind')) {
+        if ($data->isInitialized('kind') && null !== $data->getKind()) {
             $dataArray['kind'] = $data->getKind();
         }
-        if ($data->isInitialized('description')) {
+        if ($data->isInitialized('description') && null !== $data->getDescription()) {
             $dataArray['description'] = $data->getDescription();
         }
-        if ($data->isInitialized('quantity')) {
+        if ($data->isInitialized('quantity') && null !== $data->getQuantity()) {
             $dataArray['quantity'] = $data->getQuantity();
         }
-        if ($data->isInitialized('unitPrice')) {
+        if ($data->isInitialized('unitPrice') && null !== $data->getUnitPrice()) {
             $dataArray['unit_price'] = $data->getUnitPrice();
         }
-        if ($data->isInitialized('amount')) {
+        if ($data->isInitialized('amount') && null !== $data->getAmount()) {
             $dataArray['amount'] = $data->getAmount();
         }
-        if ($data->isInitialized('taxed')) {
+        if ($data->isInitialized('taxed') && null !== $data->getTaxed()) {
             $dataArray['taxed'] = $data->getTaxed();
         }
-        if ($data->isInitialized('taxed2')) {
+        if ($data->isInitialized('taxed2') && null !== $data->getTaxed2()) {
             $dataArray['taxed2'] = $data->getTaxed2();
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

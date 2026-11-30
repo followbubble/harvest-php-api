@@ -11,8 +11,12 @@
 
 namespace JoliCode\Harvest\Api\Model;
 
-class ProjectAssignment extends \ArrayObject
+use JoliCode\Harvest\Api\Runtime\AdditionalAndPatternProperties;
+use JoliCode\Harvest\Api\Runtime\AdditionalPropertiesInterface;
+
+class ProjectAssignment implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -300,5 +304,10 @@ class ProjectAssignment extends \ArrayObject
         $this->taskAssignments = $taskAssignments;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'isActive' => ['is_active', 'getIsActive', 'setIsActive'], 'isProjectManager' => ['is_project_manager', 'getIsProjectManager', 'setIsProjectManager'], 'useDefaultRates' => ['use_default_rates', 'getUseDefaultRates', 'setUseDefaultRates'], 'hourlyRate' => ['hourly_rate', 'getHourlyRate', 'setHourlyRate'], 'budget' => ['budget', 'getBudget', 'setBudget'], 'createdAt' => ['created_at', 'getCreatedAt', 'setCreatedAt'], 'updatedAt' => ['updated_at', 'getUpdatedAt', 'setUpdatedAt'], 'project' => ['project', 'getProject', 'setProject'], 'client' => ['client', 'getClient', 'setClient'], 'taskAssignments' => ['task_assignments', 'getTaskAssignments', 'setTaskAssignments']];
     }
 }

@@ -67,6 +67,7 @@ class InvoicesInvoiceIdMessagesPostBodyNormalizer implements DenormalizerInterfa
             unset($data['event_type']);
         } elseif (\array_key_exists('event_type', $data) && null === $data['event_type']) {
             $object->setEventType(null);
+            unset($data['event_type']);
         }
         if (\array_key_exists('recipients', $data) && null !== $data['recipients']) {
             $values = [];
@@ -77,42 +78,49 @@ class InvoicesInvoiceIdMessagesPostBodyNormalizer implements DenormalizerInterfa
             unset($data['recipients']);
         } elseif (\array_key_exists('recipients', $data) && null === $data['recipients']) {
             $object->setRecipients(null);
+            unset($data['recipients']);
         }
         if (\array_key_exists('subject', $data) && null !== $data['subject']) {
             $object->setSubject($data['subject']);
             unset($data['subject']);
         } elseif (\array_key_exists('subject', $data) && null === $data['subject']) {
             $object->setSubject(null);
+            unset($data['subject']);
         }
         if (\array_key_exists('body', $data) && null !== $data['body']) {
             $object->setBody($data['body']);
             unset($data['body']);
         } elseif (\array_key_exists('body', $data) && null === $data['body']) {
             $object->setBody(null);
+            unset($data['body']);
         }
         if (\array_key_exists('include_link_to_client_invoice', $data) && null !== $data['include_link_to_client_invoice']) {
             $object->setIncludeLinkToClientInvoice($data['include_link_to_client_invoice']);
             unset($data['include_link_to_client_invoice']);
         } elseif (\array_key_exists('include_link_to_client_invoice', $data) && null === $data['include_link_to_client_invoice']) {
             $object->setIncludeLinkToClientInvoice(null);
+            unset($data['include_link_to_client_invoice']);
         }
         if (\array_key_exists('attach_pdf', $data) && null !== $data['attach_pdf']) {
             $object->setAttachPdf($data['attach_pdf']);
             unset($data['attach_pdf']);
         } elseif (\array_key_exists('attach_pdf', $data) && null === $data['attach_pdf']) {
             $object->setAttachPdf(null);
+            unset($data['attach_pdf']);
         }
         if (\array_key_exists('send_me_a_copy', $data) && null !== $data['send_me_a_copy']) {
             $object->setSendMeACopy($data['send_me_a_copy']);
             unset($data['send_me_a_copy']);
         } elseif (\array_key_exists('send_me_a_copy', $data) && null === $data['send_me_a_copy']) {
             $object->setSendMeACopy(null);
+            unset($data['send_me_a_copy']);
         }
         if (\array_key_exists('thank_you', $data) && null !== $data['thank_you']) {
             $object->setThankYou($data['thank_you']);
             unset($data['thank_you']);
         } elseif (\array_key_exists('thank_you', $data) && null === $data['thank_you']) {
             $object->setThankYou(null);
+            unset($data['thank_you']);
         }
         foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
@@ -126,35 +134,35 @@ class InvoicesInvoiceIdMessagesPostBodyNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('eventType')) {
+        if ($data->isInitialized('eventType') && null !== $data->getEventType()) {
             $dataArray['event_type'] = $data->getEventType();
         }
-        if ($data->isInitialized('recipients')) {
+        if ($data->isInitialized('recipients') && null !== $data->getRecipients()) {
             $values = [];
             foreach ($data->getRecipients() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+                $values[] = null === $value ? null : new \JoliCode\Harvest\Api\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
             }
             $dataArray['recipients'] = $values;
         }
-        if ($data->isInitialized('subject')) {
+        if ($data->isInitialized('subject') && null !== $data->getSubject()) {
             $dataArray['subject'] = $data->getSubject();
         }
-        if ($data->isInitialized('body')) {
+        if ($data->isInitialized('body') && null !== $data->getBody()) {
             $dataArray['body'] = $data->getBody();
         }
-        if ($data->isInitialized('includeLinkToClientInvoice')) {
+        if ($data->isInitialized('includeLinkToClientInvoice') && null !== $data->getIncludeLinkToClientInvoice()) {
             $dataArray['include_link_to_client_invoice'] = $data->getIncludeLinkToClientInvoice();
         }
-        if ($data->isInitialized('attachPdf')) {
+        if ($data->isInitialized('attachPdf') && null !== $data->getAttachPdf()) {
             $dataArray['attach_pdf'] = $data->getAttachPdf();
         }
-        if ($data->isInitialized('sendMeACopy')) {
+        if ($data->isInitialized('sendMeACopy') && null !== $data->getSendMeACopy()) {
             $dataArray['send_me_a_copy'] = $data->getSendMeACopy();
         }
-        if ($data->isInitialized('thankYou')) {
+        if ($data->isInitialized('thankYou') && null !== $data->getThankYou()) {
             $dataArray['thank_you'] = $data->getThankYou();
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

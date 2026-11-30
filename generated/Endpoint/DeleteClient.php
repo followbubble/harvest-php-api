@@ -31,7 +31,7 @@ class DeleteClient extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndpoint imp
 
     public function getUri(): string
     {
-        return str_replace(['{clientId}'], [$this->clientId], '/clients/{clientId}');
+        return str_replace(['{clientId}'], [rawurlencode($this->clientId)], '/clients/{clientId}');
     }
 
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
@@ -59,7 +59,7 @@ class DeleteClient extends \JoliCode\Harvest\Api\Runtime\Client\BaseEndpoint imp
         if (200 === $status) {
             return null;
         }
-        if (false !== mb_strpos(strtolower($contentType), 'application/json')) {
+        if (false !== stripos(strtolower($contentType), 'application/json')) {
             return $serializer->deserialize($body, 'JoliCode\Harvest\Api\Model\Error', 'json');
         }
     }
