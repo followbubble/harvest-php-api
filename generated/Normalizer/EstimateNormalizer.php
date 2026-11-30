@@ -213,9 +213,9 @@ class EstimateNormalizer implements DenormalizerInterface, NormalizerInterface, 
             unset($data['issue_date']);
         }
         if (\array_key_exists('sent_at', $data) && null !== $data['sent_at']) {
-            $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['sent_at']);
+            $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:s+', $data['sent_at']);
             if (false === $date_1) {
-                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['sent_at'], 'Y-m-d\TH:i:s\Z');
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['sent_at'], 'Y-m-d\TH:i:s+');
             }
             $object->setSentAt($date_1);
             unset($data['sent_at']);
@@ -224,9 +224,9 @@ class EstimateNormalizer implements DenormalizerInterface, NormalizerInterface, 
             unset($data['sent_at']);
         }
         if (\array_key_exists('accepted_at', $data) && null !== $data['accepted_at']) {
-            $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['accepted_at']);
+            $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:s+', $data['accepted_at']);
             if (false === $date_2) {
-                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['accepted_at'], 'Y-m-d\TH:i:s\Z');
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['accepted_at'], 'Y-m-d\TH:i:s+');
             }
             $object->setAcceptedAt($date_2);
             unset($data['accepted_at']);
@@ -235,9 +235,9 @@ class EstimateNormalizer implements DenormalizerInterface, NormalizerInterface, 
             unset($data['accepted_at']);
         }
         if (\array_key_exists('declined_at', $data) && null !== $data['declined_at']) {
-            $date_3 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['declined_at']);
+            $date_3 = \DateTime::createFromFormat('Y-m-d\TH:i:s+', $data['declined_at']);
             if (false === $date_3) {
-                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['declined_at'], 'Y-m-d\TH:i:s\Z');
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['declined_at'], 'Y-m-d\TH:i:s+');
             }
             $object->setDeclinedAt($date_3);
             unset($data['declined_at']);
@@ -246,9 +246,9 @@ class EstimateNormalizer implements DenormalizerInterface, NormalizerInterface, 
             unset($data['declined_at']);
         }
         if (\array_key_exists('created_at', $data) && null !== $data['created_at']) {
-            $date_4 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['created_at']);
+            $date_4 = \DateTime::createFromFormat('Y-m-d\TH:i:s+', $data['created_at']);
             if (false === $date_4) {
-                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['created_at'], 'Y-m-d\TH:i:s\Z');
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['created_at'], 'Y-m-d\TH:i:s+');
             }
             $object->setCreatedAt($date_4);
             unset($data['created_at']);
@@ -257,9 +257,9 @@ class EstimateNormalizer implements DenormalizerInterface, NormalizerInterface, 
             unset($data['created_at']);
         }
         if (\array_key_exists('updated_at', $data) && null !== $data['updated_at']) {
-            $date_5 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['updated_at']);
+            $date_5 = \DateTime::createFromFormat('Y-m-d\TH:i:s+', $data['updated_at']);
             if (false === $date_5) {
-                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['updated_at'], 'Y-m-d\TH:i:s\Z');
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['updated_at'], 'Y-m-d\TH:i:s+');
             }
             $object->setUpdatedAt($date_5);
             unset($data['updated_at']);

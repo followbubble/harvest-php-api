@@ -90,9 +90,9 @@ class CostRateNormalizer implements DenormalizerInterface, NormalizerInterface, 
             unset($data['end_date']);
         }
         if (\array_key_exists('created_at', $data) && null !== $data['created_at']) {
-            $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['created_at']);
+            $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:s+', $data['created_at']);
             if (false === $date_2) {
-                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['created_at'], 'Y-m-d\TH:i:s\Z');
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['created_at'], 'Y-m-d\TH:i:s+');
             }
             $object->setCreatedAt($date_2);
             unset($data['created_at']);
@@ -101,9 +101,9 @@ class CostRateNormalizer implements DenormalizerInterface, NormalizerInterface, 
             unset($data['created_at']);
         }
         if (\array_key_exists('updated_at', $data) && null !== $data['updated_at']) {
-            $date_3 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['updated_at']);
+            $date_3 = \DateTime::createFromFormat('Y-m-d\TH:i:s+', $data['updated_at']);
             if (false === $date_3) {
-                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['updated_at'], 'Y-m-d\TH:i:s\Z');
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['updated_at'], 'Y-m-d\TH:i:s+');
             }
             $object->setUpdatedAt($date_3);
             unset($data['updated_at']);

@@ -64,9 +64,9 @@ class InvoicesInvoiceIdPaymentsPostBodyNormalizer implements DenormalizerInterfa
             unset($data['amount']);
         }
         if (\array_key_exists('paid_at', $data) && null !== $data['paid_at']) {
-            $date = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['paid_at']);
+            $date = \DateTime::createFromFormat('Y-m-d\TH:i:s+', $data['paid_at']);
             if (false === $date) {
-                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['paid_at'], 'Y-m-d\TH:i:s\Z');
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['paid_at'], 'Y-m-d\TH:i:s+');
             }
             $object->setPaidAt($date);
             unset($data['paid_at']);

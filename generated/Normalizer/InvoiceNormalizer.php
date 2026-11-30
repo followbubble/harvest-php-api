@@ -288,9 +288,9 @@ class InvoiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
             unset($data['payment_options']);
         }
         if (\array_key_exists('sent_at', $data) && null !== $data['sent_at']) {
-            $date_4 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['sent_at']);
+            $date_4 = \DateTime::createFromFormat('Y-m-d\TH:i:s+', $data['sent_at']);
             if (false === $date_4) {
-                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['sent_at'], 'Y-m-d\TH:i:s\Z');
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['sent_at'], 'Y-m-d\TH:i:s+');
             }
             $object->setSentAt($date_4);
             unset($data['sent_at']);
@@ -299,9 +299,9 @@ class InvoiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
             unset($data['sent_at']);
         }
         if (\array_key_exists('paid_at', $data) && null !== $data['paid_at']) {
-            $date_5 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['paid_at']);
+            $date_5 = \DateTime::createFromFormat('Y-m-d\TH:i:s+', $data['paid_at']);
             if (false === $date_5) {
-                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['paid_at'], 'Y-m-d\TH:i:s\Z');
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['paid_at'], 'Y-m-d\TH:i:s+');
             }
             $object->setPaidAt($date_5);
             unset($data['paid_at']);
@@ -321,9 +321,9 @@ class InvoiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
             unset($data['paid_date']);
         }
         if (\array_key_exists('closed_at', $data) && null !== $data['closed_at']) {
-            $date_7 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['closed_at']);
+            $date_7 = \DateTime::createFromFormat('Y-m-d\TH:i:s+', $data['closed_at']);
             if (false === $date_7) {
-                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['closed_at'], 'Y-m-d\TH:i:s\Z');
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['closed_at'], 'Y-m-d\TH:i:s+');
             }
             $object->setClosedAt($date_7);
             unset($data['closed_at']);
@@ -339,9 +339,9 @@ class InvoiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
             unset($data['recurring_invoice_id']);
         }
         if (\array_key_exists('created_at', $data) && null !== $data['created_at']) {
-            $date_8 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['created_at']);
+            $date_8 = \DateTime::createFromFormat('Y-m-d\TH:i:s+', $data['created_at']);
             if (false === $date_8) {
-                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['created_at'], 'Y-m-d\TH:i:s\Z');
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['created_at'], 'Y-m-d\TH:i:s+');
             }
             $object->setCreatedAt($date_8);
             unset($data['created_at']);
@@ -350,9 +350,9 @@ class InvoiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
             unset($data['created_at']);
         }
         if (\array_key_exists('updated_at', $data) && null !== $data['updated_at']) {
-            $date_9 = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $data['updated_at']);
+            $date_9 = \DateTime::createFromFormat('Y-m-d\TH:i:s+', $data['updated_at']);
             if (false === $date_9) {
-                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['updated_at'], 'Y-m-d\TH:i:s\Z');
+                throw new \JoliCode\Harvest\Api\Runtime\Normalizer\InvalidDateException($data['updated_at'], 'Y-m-d\TH:i:s+');
             }
             $object->setUpdatedAt($date_9);
             unset($data['updated_at']);
